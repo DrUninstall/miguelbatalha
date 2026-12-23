@@ -70,8 +70,8 @@ export const clipGroups: { name: string; clips: ClipInfo[] }[] = [
       { id: "pact-stamp", title: "Carve a stamp", line: "Carve your buddy in a block, ink it and press it.", themes: both },
       { id: "pact-soup", title: "Soup", line: "Everyone puts something in the pot.", themes: both },
       { id: "pact-soup-dinner", title: "Sunday dinner", line: "What there's most of names the soup.", themes: both },
-      { id: "came-by", title: "Someone came by", line: "A visitor on Today.", themes: both },
-      { id: "pet-clothes", title: "Clothes for tiny pets", line: "A hat for the smallest one.", themes: both },
+      { id: "came-by", title: "Someone came by", line: "Wipe the window to see who it is.", themes: both },
+      { id: "pet-clothes", title: "Clothes for tiny pets", line: "Your tiny pet gets dressed too.", themes: both },
     ],
   },
   {
