@@ -5,34 +5,41 @@ import { ClawTheme } from "@/components/work/claw-theme";
 import { Clip } from "@/components/work/clip";
 import { ClipIndex } from "@/components/work/clip-index";
 import { PlayFrame } from "@/components/work/play-frame";
-import { clips } from "./_data/clips";
-import { moments, type Moment } from "./_data/moments";
+import { ClipTiles } from "@/components/work/clip-tiles";
+import { Lights } from "@/components/work/lights";
+import { clips, picked } from "./_data/clips";
+import { goal, trim, type Moment } from "./_data/moments";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Effort Keeper",
-  description: "A quota tracker for intentional effort. The main moments, two of them working, and every clip.",
+  description: "A quota tracker for intentional effort. Two working pieces, the main moments, and every clip.",
   alternates: { canonical: "/work/effort-keeper/" },
 };
 
-function Figure({ moment, children }: { moment: Moment; children?: React.ReactNode }) {
+const PHONE = "880 / 1912";
+
+function Figure({
+  id,
+  title,
+  text,
+  ratio,
+  children,
+}: Pick<Moment, "id" | "title" | "text"> & { ratio: string; children: React.ReactNode }) {
   return (
-    <figure id={moment.id} className={styles.figure}>
-      <div className={styles.stage} style={{ aspectRatio: moment.ratio }}>
-        {children ?? (
-          <Clip src={moment.src} poster={moment.poster} label={moment.label} ratio={moment.ratio} />
-        )}
+    <figure id={id} className={styles.figure}>
+      <div className={styles.stage} style={{ aspectRatio: ratio }}>
+        {children}
       </div>
       <figcaption>
-        <h2 className={styles.title}>{moment.title}</h2>
-        <p className={styles.text}>{moment.text}</p>
+        <h2 className={styles.title}>{title}</h2>
+        <p className={styles.text}>{text}</p>
       </figcaption>
     </figure>
   );
 }
 
 export default function EffortKeeperPage() {
-  const { goal, trim, name, days, buy, island } = moments;
   return (
     <main className={`${site.page} ${site.wide}`}>
       <ClawTheme />
@@ -46,9 +53,7 @@ export default function EffortKeeperPage() {
         <dl className={styles.facts}>
           <div>
             <dt>My part</dt>
-            <dd>
-              <Gap>What you did yourself, who helped, and where AI came in</Gap>
-            </dd>
+            <dd>Everything. It&apos;s a solo project I&apos;ve been working on for over a year.</dd>
           </div>
           <div>
             <dt>Built with</dt>
@@ -67,34 +72,57 @@ export default function EffortKeeperPage() {
 
       <div className={styles.shelf}>
         <Buddies names={["tabby", "puppy", "bunny"]} />
-        <p className={styles.hint}>Pick one up. The light switch at the top is theirs too.</p>
+        <div className={styles.lights}>
+          <Lights />
+        </div>
       </div>
 
-      <div className={styles.pair}>
-        <Figure moment={goal} />
-        <Figure moment={trim} />
-      </div>
-      <div className={styles.trio}>
-        <Figure moment={name} />
-        <Figure moment={days} />
-        <Figure moment={buy}>
-          <PlayFrame src="/work/effort-keeper/play/shop/index.html" title="Hold to buy" again />
-        </Figure>
-      </div>
       <div className={styles.wide}>
-        <Figure moment={island}>
-          <PlayFrame src="/work/effort-keeper/play/island/index.html" title="The island" />
+        <Figure
+          id="island"
+          title="The island"
+          text="A place for every Effort. Push it and it rocks in the water, or press a place to go closer."
+          ratio="1080 / 600"
+        >
+          <PlayFrame
+            src="/work/effort-keeper/play/island/index.html"
+            title="The island"
+            poster="/work/effort-keeper/play/island"
+          />
         </Figure>
+      </div>
+
+      <div className={styles.trio}>
+        <Figure
+          id="hold-to-buy"
+          title="Hold to buy"
+          text="This one works too. Hold the key and the coins pour in. Let go early and they come back."
+          ratio="390 / 672"
+        >
+          <PlayFrame
+            src="/work/effort-keeper/play/shop/index.html"
+            title="Hold to buy"
+            poster="/work/effort-keeper/play/shop"
+            again
+          />
+        </Figure>
+        {[goal, trim].map((moment) => (
+          <Figure key={moment.id} {...moment} ratio={PHONE}>
+            <Clip src={moment.src} poster={moment.poster} label={moment.label} ratio={PHONE} />
+          </Figure>
+        ))}
       </div>
 
       <section className={styles.rest} aria-labelledby="clips">
         <h2 id="clips" className={styles.heading}>
-          All {clips.length} clips
+          More of it
         </h2>
-        <p className={styles.lede}>
-          Filmed in the real app at 60 frames a second, with its own sounds and made-up data.
-        </p>
-        <ClipIndex />
+        <p className={styles.lede}>Filmed in the real app, with made-up data.</p>
+        <ClipTiles ids={picked} />
+        <details className={styles.all}>
+          <summary>All {clips.length} clips, by name</summary>
+          <ClipIndex />
+        </details>
       </section>
 
       <section className={styles.credits} aria-labelledby="credits">
@@ -120,9 +148,4 @@ function Out({ href, children }: { href: string; children: React.ReactNode }) {
       {children}
     </a>
   );
-}
-
-/** Something only Miguel can write. Remove each one before the page goes live. */
-function Gap({ children }: { children: React.ReactNode }) {
-  return <span className={styles.gap}>For you to write: {children}</span>;
 }

@@ -51,15 +51,6 @@
   }
 }
 
-.gap {
-  padding: 1px 6px;
-  border: 1px dashed rgb(var(--text-brand) / 0.7);
-  border-radius: 4px;
-  color: rgb(var(--text-brand));
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-
 /* The buddies stand on the line that opens the work. */
 .shelf {
   --buddy: 72px;
@@ -71,14 +62,10 @@
   border-bottom: 1px solid rgb(var(--stroke-color-weak));
 }
 
-.hint {
+.lights {
   padding-bottom: 12px;
-  font: var(--type-caption);
-  color: rgb(var(--text-weak));
-  text-align: right;
 }
 
-.pair,
 .trio,
 .wide {
   display: grid;
@@ -86,18 +73,10 @@
   margin-top: 32px;
 }
 
-.pair {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
 /* Each column is as wide as its screen is tall, so the three end level. */
 .trio {
-  grid-template-columns: minmax(0, 880fr) minmax(0, 880fr) minmax(0, 1109.6fr);
-  margin-top: 64px;
-}
-
-.wide {
-  margin-top: 64px;
+  grid-template-columns: minmax(0, 1109.6fr) minmax(0, 880fr) minmax(0, 880fr);
+  margin-top: 72px;
 }
 
 .figure {
@@ -137,6 +116,23 @@
   color: rgb(var(--text-weak));
 }
 
+.all {
+  margin-top: 56px;
+}
+
+.all > summary {
+  width: fit-content;
+  padding-block: 10px;
+  border-radius: 4px;
+  font: var(--type-row);
+  color: rgb(var(--text-strong));
+  cursor: pointer;
+}
+
+.all[open] > summary {
+  margin-bottom: 28px;
+}
+
 .credits {
   margin-top: 88px;
 }
@@ -146,15 +142,14 @@
     --buddy: 64px;
   }
 
-  .hint {
-    max-width: 17ch;
-    line-height: 18px;
+  /* The working piece on its own line, the two clips side by side. */
+  .trio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 16px;
   }
 
-  .pair,
-  .trio {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 44px;
+  .trio > :first-child {
+    grid-column: 1 / -1;
   }
 
   .trio,

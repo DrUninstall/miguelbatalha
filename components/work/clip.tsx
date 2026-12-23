@@ -20,6 +20,7 @@ export function Clip({
   label,
   ratio,
   position,
+  compact,
   children,
 }: {
   src: ClipSource;
@@ -29,6 +30,8 @@ export function Clip({
   ratio: string;
   /** Which part shows when the clip is taller than the frame. */
   position?: string;
+  /** Leaves out the sound key, for small tiles. */
+  compact?: boolean;
   children?: ReactNode;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -145,15 +148,17 @@ export function Clip({
       />
       {children}
       <div className={styles.controls}>
-        <button
-          type="button"
-          className={styles.control}
-          aria-label="Sound"
-          aria-pressed={!muted}
-          onClick={toggleSound}
-        >
-          {muted ? <VolumeX aria-hidden /> : <Volume2 aria-hidden />}
-        </button>
+        {!compact && (
+          <button
+            type="button"
+            className={styles.control}
+            aria-label="Sound"
+            aria-pressed={!muted}
+            onClick={toggleSound}
+          >
+            {muted ? <VolumeX aria-hidden /> : <Volume2 aria-hidden />}
+          </button>
+        )}
         <button
           type="button"
           className={styles.control}

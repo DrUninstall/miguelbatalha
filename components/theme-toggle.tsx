@@ -29,13 +29,13 @@ function centreOf(el: Element): Point {
 
 // Where the circle starts: the pointer, or the control's centre when the click
 // came from the keyboard (Enter/Space report detail 0 and 0,0 coordinates).
-function revealOrigin(event: React.MouseEvent<HTMLElement>): Point {
+export function revealOrigin(event: React.MouseEvent<HTMLElement>): Point {
   return event.detail === 0 ? centreOf(event.currentTarget) : { x: event.clientX, y: event.clientY };
 }
 
 // Switch theme inside a View Transition; app/globals.css grows the new theme
 // as a circle (clip-path) from --transition-x/--transition-y.
-function setThemeWithReveal(theme: string, origin: Point, setTheme: (theme: string) => void) {
+export function setThemeWithReveal(theme: string, origin: Point, setTheme: (theme: string) => void) {
   if (
     !document.startViewTransition ||
     window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -74,7 +74,7 @@ function setThemeWithReveal(theme: string, origin: Point, setTheme: (theme: stri
 
 // The theme is unknown during prerender, so render a placeholder until hydrated.
 const noopSubscribe = () => () => {};
-function useIsClient() {
+export function useIsClient() {
   return useSyncExternalStore(noopSubscribe, () => true, () => false);
 }
 

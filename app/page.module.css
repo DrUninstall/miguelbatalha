@@ -57,7 +57,7 @@
 }
 
 .work {
-  margin-top: 64px;
+  margin-top: 48px;
 }
 
 .writing,
@@ -77,69 +77,76 @@
   letter-spacing: -0.012em;
 }
 
-/* The bench: a working demo from each post. Each post is a figure, a framed
-   demo with its title under it. Only the title is a link, so the demo above it
-   stays free to use. */
+.heading a {
+  border-radius: 2px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+  text-decoration-color: rgb(var(--text-strong) / 0.2);
+  transition: text-decoration-color 150ms ease;
+}
 
-.bench {
+.island {
+  aspect-ratio: 1080 / 560;
+}
+
+.about {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 20px 0 40px;
+}
+
+.about p {
+  margin-top: 4px;
+  max-width: 58ch;
+  font: var(--type-row);
+  color: rgb(var(--text-weak));
+}
+
+.about > a {
+  flex-shrink: 0;
+}
+
+.posts {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px 24px;
-  margin-top: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+  /* The hover fill reaches past the text. */
+  margin: 12px -12px 0;
+  padding: 0;
+  list-style: none;
 }
 
-.item {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
+.post {
+  display: block;
+  height: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  transition: background-color 150ms ease;
 }
 
-/* The same frame as a demo inside a post. */
-.stage {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 200px;
-  padding: 24px 16px;
-  border-radius: 12px;
-  background: rgb(var(--background-raised));
-  box-shadow: var(--ring-weak);
-  /* Invisible normally; forced-colors mode removes the shadow and paints this. */
-  outline: 1px solid transparent;
-  outline-offset: -1px;
-  overflow: clip;
-}
-
-.stage > * {
-  max-width: 100%;
-}
-
-/* A post without a demo shows its description. */
-.stage > p {
+.post p {
+  margin-top: 4px;
+  max-width: 54ch;
   font: var(--type-small);
   color: rgb(var(--text-weak));
-  text-align: center;
+  text-wrap: pretty;
 }
 
 .title {
-  margin-top: 12px;
   font: var(--type-figure);
   letter-spacing: -0.01em;
   color: rgb(var(--text-strong));
 }
 
-.title a {
-  border-radius: 2px;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  text-decoration-color: rgb(var(--text-strong) / 0.2);
-  transition: text-decoration-color 150ms ease;
-}
-
 @media (hover: hover) and (pointer: fine) {
-  .title a:hover {
+  .post:hover {
+    background: rgb(var(--fill-weak));
+  }
+
+  .heading a:hover {
     text-decoration-color: rgb(var(--text-strong));
   }
 }
@@ -154,13 +161,30 @@
   margin-top: 12px;
 }
 
-@media (max-width: 899px) {
-  .bench {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 719px) {
+  .island {
+    aspect-ratio: 4 / 5;
+  }
+
+  .work {
+    margin-top: 36px;
+  }
+
+  .about {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin-bottom: 28px;
+  }
+
+  .about > a {
+    padding-block: 8px;
+  }
+
+  .posts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .record {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -168,12 +192,6 @@
   .writing,
   .record {
     margin-top: 72px;
-  }
-}
-
-@media (max-width: 559px) {
-  .bench {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -241,11 +259,5 @@
         opacity 150ms ease,
         content-visibility 150ms allow-discrete;
     }
-  }
-}
-
-@media (forced-colors: active) {
-  .stage {
-    outline-color: CanvasText;
   }
 }

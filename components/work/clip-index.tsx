@@ -41,6 +41,8 @@ export function ClipIndex() {
     const id = location.hash.replace(/^#clip-/, "");
     const at = location.hash.startsWith("#clip-") ? clips.findIndex((c) => c.id === id) : -1;
     if (at < 0) return;
+    const fold = root.current?.closest("details");
+    if (fold) fold.open = true;
     root.current?.scrollIntoView({ block: "start" });
     show(at, false);
   });

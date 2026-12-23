@@ -1,12 +1,25 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { asset } from "@/lib/asset";
 import { useSiteTheme } from "@/lib/use-site-theme";
 import styles from "./play-frame.module.css";
 
-/** A working piece of the app, in its own document. It loads when it's close to the screen. */
-export function PlayFrame({ src, title, again }: { src: string; title: string; again?: boolean }) {
+/**
+ * A working piece of the app, in its own document. It loads when it's close to
+ * the screen, over a picture of itself (<poster>-<theme>.webp).
+ */
+export function PlayFrame({
+  src,
+  title,
+  poster,
+  again,
+}: {
+  src: string;
+  title: string;
+  poster: string;
+  again?: boolean;
+}) {
   const box = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const theme = useSiteTheme();
@@ -46,7 +59,16 @@ export function PlayFrame({ src, title, again }: { src: string; title: string; a
   }, []);
 
   return (
-    <div ref={box} className={styles.box}>
+    <div
+      ref={box}
+      className={styles.box}
+      style={
+        {
+          "--poster-light": `url("${asset(`${poster}-light.webp`)}")`,
+          "--poster-dark": `url("${asset(`${poster}-dark.webp`)}")`,
+        } as CSSProperties
+      }
+    >
       {address && (
         <iframe
           ref={frame}

@@ -9,8 +9,8 @@ export const clipGroups: { name: string; clips: ClipInfo[] }[] = [
   {
     name: "The buddy",
     clips: [
-      { id: "theme-move", title: "Dark mode, clawed open", line: "Going dark, the buddy tears the page open. In the dark clip the sun comes up out of the key.", themes: both },
-      { id: "buddy-motion", title: "It moves with its whole body", line: "Poke it, stroke it, pick it up and throw it. It hops home.", themes: ["light"] },
+      { id: "theme-move", title: "Dark mode, clawed open", line: "The buddy tears the page open. Going back to light, the sun comes up out of the key.", themes: both },
+      { id: "buddy-motion", title: "It moves with its whole body", line: "Poke it, stroke it, pick it up and throw it. It hops home.", themes: both },
       { id: "nudge-throw", title: "Throw a nudge", line: "Hold a buddy, pull back to aim, let go and it lands on your friend.", themes: both },
       { id: "missing-name", title: "Name it first", line: "Next without a name, and the key itself walks up to the empty field.", themes: both },
       { id: "delete-bat", title: "Batted off the screen", line: "Deleting an archived Effort. Undo brings it back.", themes: both },
@@ -25,7 +25,7 @@ export const clipGroups: { name: string; clips: ClipInfo[] }[] = [
       { id: "morning-sleep", title: "The first log wakes it", line: "A dark room, one log, and it jumps up.", themes: both },
       { id: "sign-in", title: "It looks away", line: "Eyes shut for the password, and a peek when you show it.", themes: both },
       { id: "nap", title: "Napping", line: "Three days without a log and it naps. The next log wakes it.", themes: both },
-      { id: "dress-up", title: "Dressing up", line: "Hats, scarves, tops and something to hold.", themes: ["light"] },
+      { id: "dress-up", title: "Dressing up", line: "Hats, scarves, tops and something to hold.", themes: both },
     ],
   },
   {
@@ -59,6 +59,22 @@ export const clipGroups: { name: string; clips: ClipInfo[] }[] = [
     ],
   },
   {
+    name: "Weekly games",
+    clips: [
+      { id: "game-dominoes", title: "Dominoes", line: "Draw a line, they stand up along it, and you knock them over.", themes: both },
+      { id: "game-fishing", title: "Fishing", line: "The last fish you catch is your tiny pet's treat.", themes: both },
+      { id: "game-paper", title: "Paper cutting", line: "Snip the folded paper, unfold it and hang it in front of the moon.", themes: both },
+      { id: "game-parcel", title: "Parcel", line: "Tear it open, and your buddy can wear what's inside until tomorrow.", themes: both },
+      { id: "game-stars", title: "Constellation", line: "Join the stars. The bright ones are goals you met this week.", themes: both },
+      { id: "pact-snowball", title: "Snowball fight", line: "Every throw becomes a panel in a comic you read on Sunday.", themes: both },
+      { id: "pact-stamp", title: "Carve a stamp", line: "Carve your buddy in a block, ink it and press it.", themes: both },
+      { id: "pact-soup", title: "Soup", line: "Everyone puts something in the pot.", themes: both },
+      { id: "pact-soup-dinner", title: "Sunday dinner", line: "What there's most of names the soup.", themes: both },
+      { id: "came-by", title: "Someone came by", line: "A visitor on Today.", themes: both },
+      { id: "pet-clothes", title: "Clothes for tiny pets", line: "A hat for the smallest one.", themes: both },
+    ],
+  },
+  {
     name: "Today",
     clips: [
       { id: "goal-lands", title: "A goal lands", line: "The bar fills, the row gets its stamp and moves out of the way.", themes: both },
@@ -78,10 +94,10 @@ export const clipGroups: { name: string; clips: ClipInfo[] }[] = [
       { id: "timer-walk", title: "A walk to the goal", line: "The buddy walks while the timer runs. The flag is today's goal.", themes: both },
       { id: "timer-stop", title: "Trim a session", line: "Drag the end back to when you really stopped.", themes: both },
       { id: "paused-stop", title: "After a long pause", line: "Stopping a timer that was paused asks what happened.", themes: both },
-      { id: "breathe", title: "One minute of breathing", line: "Four seconds in, six out.", themes: ["dark"] },
+      { id: "breathe", title: "One minute of breathing", line: "Four seconds in, six out.", themes: both },
       { id: "window-day", title: "A day in the window", line: "Morning to night in three seconds, with the light in the room.", themes: both },
-      { id: "island", title: "The island", line: "A place for every Effort.", themes: ["light"] },
-      { id: "room-edit", title: "Room furniture", line: "A new bed, walls, floor and window.", themes: ["light"] },
+      { id: "island", title: "The island", line: "A place for every Effort.", themes: both },
+      { id: "room-edit", title: "Room furniture", line: "A new bed, walls, floor and window.", themes: both },
     ],
   },
   {
@@ -107,3 +123,11 @@ export const clipGroups: { name: string; clips: ClipInfo[] }[] = [
 ];
 
 export const clips = clipGroups.flatMap((group) => group.clips);
+
+/** The ones worth a picture on the page. The rest are in the list by name. */
+export const picked = [
+  "game-dominoes", "days-picture", "pact-snowball", "theme-move",
+  "missing-name", "nudge-throw", "fireworks", "game-fishing",
+  "delete-bat", "game-paper", "timer-walk", "toy-machine",
+];
+export const onHome = picked.slice(0, 4);

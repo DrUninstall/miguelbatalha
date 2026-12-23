@@ -3,9 +3,13 @@
   height: 100%;
   overflow: hidden;
   border-radius: 12px;
-  background: rgb(var(--fill-weak));
+  background: rgb(var(--fill-weak)) var(--poster-light) center / cover no-repeat;
   box-shadow: var(--ring-weak);
   isolation: isolate;
+}
+
+:global(.dark) .box {
+  background-image: var(--poster-dark);
 }
 
 .frame {

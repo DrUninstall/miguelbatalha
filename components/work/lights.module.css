@@ -1,0 +1,32 @@
+.lights {
+  position: relative;
+  height: 40px;
+  min-width: 156px;
+  padding-inline: 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: var(--type-row);
+  font-weight: 500;
+  color: rgb(var(--background-base));
+  background: rgb(var(--text-strong));
+  transition: transform 100ms ease;
+}
+
+.lights::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+
+.lights:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 719px) {
+  .lights {
+    min-width: 0;
+    padding-inline: 12px;
+    font: var(--type-small);
+    font-weight: 500;
+  }
+}

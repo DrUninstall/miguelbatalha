@@ -38,16 +38,16 @@ One reading column: `--measure` (540px) plus `--gutter` (24px) either side. Post
 
 The header, the footer, the home page and case studies use `--frame` (1080px), so the site name and nav sit in the same place on every page.
 
-The home page is the intro, the work, the writing and the record. The work is one feature (`components/work/effort-keeper-feature.tsx`): a list of moments and one square frame, which shows the first moment until you point at another. The writing is three columns of figures: a framed stage holding one working demo from the post (`app/_components/post-preview.tsx`), with the title under it. Only the title is a link, so the demo stays usable. Every demo there waits for input. Two columns below 900px, one below 560px. Each role in the record opens in place.
+The home page is the intro, the work, the writing and the record. The work is the working island in a wide frame (`components/work/play-frame.tsx`), a short text, and four clips as whole phone screens (`components/work/clip-tiles.tsx`, `row`), which scroll sideways below 720px. The writing is two columns of links, each a title over its description, one column below 720px. The post demos live in the posts. Each role in the record opens in place.
 
 ## Case studies
 
-`app/work/effort-keeper` is figures, then an index. Data is in its `_data` folder.
+`app/work/effort-keeper` is two working pieces, two clips, twelve tiles (`clip-tiles.tsx`, chosen by `picked`), then the index inside a disclosure. Data is in its `_data` folder.
 
 - **Clips take turns.** `components/work/clip.tsx` plays muted, one at a time (`turns.ts`): when a clip ends, the next one on screen starts. Pointing at one gives it the turn. Sound is opt-in, there is always a pause button, and nothing plays by itself under reduced motion. Files load when the clip is within 300px of the screen.
 - **Working pieces** (`play-frame.tsx`) are small static pages in `public/work/effort-keeper/play`, in a sandboxed frame, loaded within 400px of the screen. They let vertical swipes scroll the page.
 - **The index** (`clip-index.tsx`) is every clip as text with one player, beside the list from 860px, in a dialog below that. `#clip-<id>` opens a clip.
-- **The buddies** (`buddies.tsx`) and the page's own theme switch (`claw-theme.tsx`) only move when touched. The theme switch falls back to the circle when the browser has no view transitions or its pictures haven't loaded, and to nothing under reduced motion.
+- **The buddies** (`buddies.tsx`) and the page's own theme switch (`claw-theme.tsx`, also run by the button in `lights.tsx`) only move when touched. The theme switch falls back to the circle when the browser has no view transitions or its pictures haven't loaded, and to nothing under reduced motion.
 - To add a clip: put `<id>-light.mp4`, `<id>-dark.mp4` (528px wide) and their first frames as `.webp` in `public/work/effort-keeper/clips`, and a row in `_data/clips.ts`.
 
 ## Type

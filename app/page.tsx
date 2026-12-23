@@ -3,11 +3,12 @@ import { blogPosts } from "./blog/_data/posts";
 import { education, experience, links } from "./_data/resume";
 import site from "@/components/site/site.module.css";
 import list from "@/components/site/list.module.css";
-import { EffortKeeperFeature } from "@/components/work/effort-keeper-feature";
-import { PostPreview } from "./_components/post-preview";
+import { PlayFrame } from "@/components/work/play-frame";
+import { ClipTiles } from "@/components/work/clip-tiles";
+import { onHome } from "./work/effort-keeper/_data/clips";
 import styles from "./page.module.css";
 
-// The grid holds six posts. Older posts live on /blog.
+// The list holds six posts. Older posts live on /blog.
 const FEATURED_POSTS = 6;
 
 export default function Home() {
@@ -19,7 +20,7 @@ export default function Home() {
           <a href="https://www.kovaak.com" target="_blank" rel="noreferrer">
             KovaaK Games
           </a>
-          : roadmap, budgets, specs, and a fair share of the UI myself.
+          .
         </h1>
         <p className={`${styles.say} ${styles.soft}`}>
           On the side I’m building{" "}
@@ -45,8 +46,29 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className={styles.work} aria-label="Work">
-        <EffortKeeperFeature />
+      <section className={styles.work} aria-labelledby="effort-keeper">
+        <div className={styles.island}>
+          <PlayFrame
+            src="/work/effort-keeper/play/island/index.html"
+            title="The island from Effort Keeper. Push it, or press a place to go closer."
+            poster="/work/effort-keeper/play/island"
+          />
+        </div>
+        <div className={styles.about}>
+          <div>
+            <h2 id="effort-keeper" className={styles.heading}>
+              <Link href="/work/effort-keeper/">Effort Keeper</Link>
+            </h2>
+            <p>
+              You decide how much time something deserves, and it shows what&apos;s left today. Each
+              thing you keep up with gets a place on the island. You can push it.
+            </p>
+          </div>
+          <Link href="/work/effort-keeper/" className={list.more}>
+            See more of it <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+        <ClipTiles ids={onHome} row />
       </section>
 
       <section className={styles.writing} aria-labelledby="writing">
@@ -58,22 +80,16 @@ export default function Home() {
             All writing <span aria-hidden="true">→</span>
           </Link>
         </div>
-        <div className={styles.bench}>
+        <ul className={styles.posts}>
           {blogPosts.slice(0, FEATURED_POSTS).map((post) => (
-            <article key={post.slug} className={styles.item}>
-              <div
-                className={styles.stage}
-                role="group"
-                aria-label={`Demo from “${post.title}”`}
-              >
-                <PostPreview slug={post.slug} fallback={post.description} />
-              </div>
-              <h3 className={styles.title}>
-                <Link href={`/blog/${post.slug}/`}>{post.title}</Link>
-              </h3>
-            </article>
+            <li key={post.slug}>
+              <Link href={`/blog/${post.slug}/`} className={styles.post}>
+                <h3 className={styles.title}>{post.title}</h3>
+                <p>{post.description}</p>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <section className={styles.record}>
