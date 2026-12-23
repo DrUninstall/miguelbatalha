@@ -23,7 +23,7 @@ export const moments: Record<"goal" | "trim" | "name" | "days" | "buy" | "island
     text: "The bar fills, the row gets its stamp and moves out of the way. The celebration used to play somewhere else on the screen. Now it plays on the row you just finished, and a log that doesn't meet the goal gets a smaller one.",
     label: "Logging 15 minutes of reading meets the goal: the bar fills, the row is stamped Done and moves down.",
     ratio: "880 / 1120",
-    focus: "50% 70%",
+    focus: "50% 0%",
     ...media("goal-lands"),
   },
   trim: {
