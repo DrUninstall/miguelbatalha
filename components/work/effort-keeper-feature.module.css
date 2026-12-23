@@ -1,0 +1,132 @@
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.name {
+  font: var(--type-hero);
+  letter-spacing: -0.012em;
+}
+
+.name a {
+  border-radius: 2px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+  text-decoration-color: rgb(var(--text-strong) / 0.2);
+  transition: text-decoration-color 150ms ease;
+}
+
+.about {
+  margin-top: 6px;
+  max-width: 42ch;
+  font: var(--type-row);
+  color: rgb(var(--text-weak));
+}
+
+.moments {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: auto 0 0;
+  padding: 32px 0 0;
+  list-style: none;
+}
+
+.moment {
+  display: block;
+  padding-block: 9px;
+  border-radius: 2px;
+  font: var(--type-figure);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: rgb(var(--text-strong));
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 150ms ease;
+}
+
+.moment[data-shown="true"] {
+  text-decoration-color: rgb(var(--text-strong));
+}
+
+.more {
+  margin-top: 14px;
+  border-radius: 4px;
+  font: var(--type-small);
+  color: rgb(var(--text-weak));
+  transition: color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .name a:hover {
+    text-decoration-color: rgb(var(--text-strong));
+  }
+
+  .moment:hover {
+    text-decoration-color: rgb(var(--text-strong) / 0.35);
+  }
+
+  .moment[data-shown="true"]:hover {
+    text-decoration-color: rgb(var(--text-strong));
+  }
+
+  .more:hover {
+    color: rgb(var(--text-strong));
+  }
+}
+
+.stage {
+  position: relative;
+}
+
+/* Stands on the frame's top edge. */
+.buddy {
+  --buddy: 64px;
+  position: absolute;
+  right: 28px;
+  bottom: 100%;
+  z-index: 1;
+}
+
+@media (max-width: 719px) {
+  .feature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .words {
+    display: contents;
+  }
+
+  .stage {
+    order: 1;
+    margin-top: 72px;
+  }
+
+  .moments {
+    order: 2;
+    margin: 0;
+    padding-top: 14px;
+  }
+
+  .more {
+    order: 3;
+    justify-self: start;
+    padding-block: 11px;
+    margin-top: 0;
+  }
+
+  .moment {
+    padding-block: 9px;
+  }
+}

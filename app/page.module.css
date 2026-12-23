@@ -56,37 +56,36 @@
   }
 }
 
-.hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+.work {
+  margin-top: 64px;
 }
 
-/* The bench: the reel, a working demo from each post, and the record.
-   Each post is a figure — a framed demo with its title under it. Only the
-   title is a link, so the demo above it stays free to use. */
+.writing,
+.record {
+  margin-top: 88px;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.heading {
+  font: var(--type-hero);
+  letter-spacing: -0.012em;
+}
+
+/* The bench: a working demo from each post. Each post is a figure, a framed
+   demo with its title under it. Only the title is a link, so the demo above it
+   stays free to use. */
 
 .bench {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 40px 16px;
-  margin-top: 72px;
-}
-
-@media (min-width: 640px) {
-  .bench {
-    margin-top: 96px;
-  }
-}
-
-.feature {
-  grid-column: span 2;
-  grid-row: span 2;
-  display: flex;
-  flex-direction: column;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 24px;
+  margin-top: 20px;
 }
 
 .item {
@@ -123,19 +122,11 @@
   text-align: center;
 }
 
-.caption {
-  margin-top: 14px;
-}
-
 .title {
   margin-top: 12px;
   font: var(--type-figure);
   letter-spacing: -0.01em;
   color: rgb(var(--text-strong));
-}
-
-.caption .title {
-  margin-top: 0;
 }
 
 .title a {
@@ -153,129 +144,46 @@
   }
 }
 
-.description {
-  margin-top: 4px;
-  max-width: 52ch;
-  font: var(--type-small);
-  color: rgb(var(--text-weak));
-}
-
-/* The record sits in the grid as text, not a frame. */
 .record {
-  grid-column: span 2;
-  font: var(--type-caption);
-}
-
-.record .title {
-  margin-top: 0;
-  margin-bottom: 6px;
-}
-
-.record .subtitle {
-  margin-top: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 48px 72px;
 }
 
 .rows {
-  padding: 0;
-  list-style: none;
+  margin-top: 12px;
 }
 
-.rows li {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding-block: 3px;
-  color: rgb(var(--text-strong));
-}
-
-.rows li > span:last-child {
-  flex-shrink: 0;
-  font-variant-numeric: tabular-nums;
-}
-
-.weak {
-  color: rgb(var(--text-weak));
-}
-
-/* Tablet: two columns. The reel keeps its square and sits beside its caption. */
 @media (max-width: 899px) {
   .bench {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .feature {
-    grid-row: auto;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    align-items: end;
+@media (max-width: 719px) {
+  .record {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .caption {
-    margin-top: 0;
+  .writing,
+  .record {
+    margin-top: 72px;
   }
 }
 
-/* Phone: one column. */
 @media (max-width: 559px) {
   .bench {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 32px;
-  }
-
-  .feature,
-  .record {
-    grid-column: auto;
-  }
-
-  .feature {
-    display: flex;
-  }
-
-  .caption {
-    margin-top: 14px;
   }
 }
 
-.after {
-  margin-top: 24px;
-}
+/* Each role opens in place. Native <details>, animated where the browser can
+   interpolate to auto. */
 
-/* The roles in detail, below the grid. Native <details>, animated where the
-   browser can interpolate to auto. */
-
-.full {
-  margin-top: 40px;
-  max-width: var(--measure);
-}
-
-.fullSummary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border-radius: 4px;
-  font: var(--type-small);
-  color: rgb(var(--text-weak));
-  cursor: pointer;
-  transition: color 150ms ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .fullSummary:hover {
-    color: rgb(var(--text-strong));
-  }
-}
-
-.fullList {
-  margin-top: 12px;
-}
-
-.full > summary,
 .job > summary {
   list-style: none;
 }
 
-.full > summary::-webkit-details-marker,
 .job > summary::-webkit-details-marker {
   display: none;
 }
@@ -285,7 +193,6 @@
   transition: transform 200ms var(--ease-out-cubic);
 }
 
-.full[open] > summary .chevron,
 .job[open] > summary .chevron {
   transform: rotate(180deg);
 }
@@ -308,12 +215,10 @@
 }
 
 @supports (interpolate-size: allow-keywords) {
-  .full,
   .job {
     interpolate-size: allow-keywords;
   }
 
-  .full::details-content,
   .job::details-content {
     block-size: 0;
     overflow: clip;
@@ -324,7 +229,6 @@
       content-visibility 250ms allow-discrete;
   }
 
-  .full[open]::details-content,
   .job[open]::details-content {
     block-size: auto;
     opacity: 1;
@@ -332,7 +236,6 @@
 
   /* The global reduced-motion rule doesn't reach ::details-content. */
   @media (prefers-reduced-motion: reduce) {
-    .full::details-content,
     .job::details-content {
       transition:
         opacity 150ms ease,

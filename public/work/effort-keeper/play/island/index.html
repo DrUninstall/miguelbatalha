@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The Effort Keeper island</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<script>document.documentElement.dataset.theme=/dark/.test(location.hash)?'dark':'light'</script>
+<link rel="stylesheet" href="../allo.css"><link rel="stylesheet" href="deco.css"><style>
+#sheet,#night,#mode,#curtain,#ghost,#toast{display:none!important}
+canvas#cv{touch-action:pan-y;cursor:grab}canvas#cv:active{cursor:grabbing}
+html[data-theme=dark] body{background:#1b3a63}
+html,body{overscroll-behavior:auto}
+.go{bottom:12px!important}
+#wait{color:#fff}
+</style></head><body>
+<canvas id="cv" tabindex="0" role="application" aria-label="The island. Drag to push it, press a place to go closer, Escape to go back."></canvas>
+<div id="top"><button id="back" class="pill" hidden>Whole island</button><div id="mode" class="seg" hidden></div>
+<button id="night" class="pill round" tabindex="-1"></button></div>
+<button id="prev" class="pill round go" aria-label="Previous place" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" class="pill round go" aria-label="Next place" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<div id="toast"></div><section id="sheet"></section><div id="curtain"></div><div id="ghost" hidden></div><p id="wait" role="status">Loading the island</p><p id="say" class="sr" aria-live="polite"></p>
+<script src="art.js"></script><script src="col.js"></script><script src="deco.js"></script><script src="fun.js"></script><script src="layer.js"></script><script src="ideas.js"></script><script src="ui.js"></script></body></html>

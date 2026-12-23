@@ -4,6 +4,7 @@ import { useTheme } from "next-themes";
 import { useRef, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { Sun, Moon, Monitor } from "lucide-react";
+import { themeMove } from "@/lib/theme-move";
 import styles from "./theme-toggle.module.css";
 
 // No framer-motion in this file: ThemeToggle lives in the site header on every
@@ -19,7 +20,7 @@ function markSwitched() {
   document.documentElement.setAttribute("data-theme-switched", "");
 }
 
-type Point = { x: number; y: number };
+export type Point = { x: number; y: number };
 
 function centreOf(el: Element): Point {
   const rect = el.getBoundingClientRect();
@@ -43,6 +44,12 @@ function setThemeWithReveal(theme: string, origin: Point, setTheme: (theme: stri
     setTheme(theme);
     return;
   }
+
+  const played = themeMove.current?.(theme, origin, () => {
+    markSwitched();
+    flushSync(() => setTheme(theme));
+  });
+  if (played) return;
 
   const { x, y } = origin;
   // Radius that reaches the farthest viewport corner

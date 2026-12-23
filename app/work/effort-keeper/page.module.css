@@ -1,0 +1,173 @@
+.intro {
+  max-width: 760px;
+}
+
+.say {
+  font: var(--type-hero);
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+
+.soft {
+  color: rgb(var(--text-weak));
+}
+
+.facts {
+  display: grid;
+  gap: 6px;
+  margin: 28px 0 0;
+  font: var(--type-row);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+}
+
+.facts dt {
+  color: rgb(var(--text-weak));
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.facts a,
+.text a {
+  border-radius: 2px;
+  color: rgb(var(--text-strong));
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--text-strong) / 0.2);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .facts a:hover,
+  .text a:hover {
+    text-decoration-color: rgb(var(--text-strong));
+  }
+}
+
+.gap {
+  padding: 1px 6px;
+  border: 1px dashed rgb(var(--text-brand) / 0.7);
+  border-radius: 4px;
+  color: rgb(var(--text-brand));
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* The buddies stand on the line that opens the work. */
+.shelf {
+  --buddy: 72px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 40px;
+  border-bottom: 1px solid rgb(var(--stroke-color-weak));
+}
+
+.hint {
+  padding-bottom: 12px;
+  font: var(--type-caption);
+  color: rgb(var(--text-weak));
+  text-align: right;
+}
+
+.pair,
+.trio,
+.wide {
+  display: grid;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Each column is as wide as its screen is tall, so the three end level. */
+.trio {
+  grid-template-columns: minmax(0, 880fr) minmax(0, 880fr) minmax(0, 1109.6fr);
+  margin-top: 64px;
+}
+
+.wide {
+  margin-top: 64px;
+}
+
+.figure {
+  margin: 0;
+  scroll-margin-top: 24px;
+}
+
+.stage > * {
+  height: 100%;
+}
+
+.title {
+  margin-top: 14px;
+  font: var(--type-figure);
+  letter-spacing: -0.01em;
+}
+
+.text {
+  margin-top: 4px;
+  max-width: 54ch;
+  font: var(--type-small);
+  color: rgb(var(--text-weak));
+}
+
+.rest {
+  margin-top: 112px;
+}
+
+.heading {
+  font: var(--type-hero);
+  letter-spacing: -0.012em;
+}
+
+.lede {
+  margin: 4px 0 40px;
+  font: var(--type-row);
+  color: rgb(var(--text-weak));
+}
+
+.credits {
+  margin-top: 88px;
+}
+
+@media (max-width: 719px) {
+  .shelf {
+    --buddy: 64px;
+  }
+
+  .hint {
+    max-width: 17ch;
+    line-height: 18px;
+  }
+
+  .pair,
+  .trio {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 44px;
+  }
+
+  .trio,
+  .wide {
+    margin-top: 44px;
+  }
+
+  /* A little more height for the island on a narrow screen. */
+  .wide .stage {
+    aspect-ratio: 4 / 5 !important;
+  }
+
+  .rest {
+    margin-top: 80px;
+  }
+}

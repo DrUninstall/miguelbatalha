@@ -2,22 +2,23 @@
    file is chosen and loaded. */
 .frame {
   position: relative;
-  aspect-ratio: 1;
   overflow: hidden;
   border-radius: 12px;
-  background: rgb(236 233 227) url("/work/effort-keeper/poster-light.jpg") center / cover no-repeat;
+  background: rgb(236 233 227) var(--poster-light) var(--position) / cover no-repeat;
   box-shadow: var(--ring-weak);
 }
 
 :global(.dark) .frame {
   background-color: rgb(20 20 22);
-  background-image: url("/work/effort-keeper/poster-dark.jpg");
+  background-image: var(--poster-dark);
 }
 
 .video {
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: var(--position);
 }
 
 .controls {
@@ -29,6 +30,7 @@
 }
 
 .control {
+  position: relative;
   display: grid;
   place-items: center;
   width: 32px;
@@ -40,7 +42,19 @@
   box-shadow: var(--ring-weak);
   transition:
     color 150ms ease,
-    box-shadow 150ms ease;
+    box-shadow 150ms ease,
+    transform 100ms ease;
+}
+
+/* A 44px high tap target that doesn't overlap its neighbour. */
+.control::before {
+  content: "";
+  position: absolute;
+  inset: -7px -4px;
+}
+
+.control:active {
+  transform: scale(0.96);
 }
 
 .control svg {
@@ -52,6 +66,17 @@
   .control:hover {
     color: rgb(var(--text-strong));
     box-shadow: var(--ring-weak-hover);
+  }
+
+  /* With a mouse the controls wait until the clip is pointed at. */
+  .controls {
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+
+  .frame:hover .controls,
+  .frame:focus-within .controls {
+    opacity: 1;
   }
 }
 

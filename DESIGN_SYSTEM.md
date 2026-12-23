@@ -36,16 +36,28 @@ One global rule draws focus as a 2px brand `outline` with a 2px offset. It's an 
 
 One reading column: `--measure` (540px) plus `--gutter` (24px) either side. Post demos break out wider on larger screens.
 
-The header, the footer and the home page use `--frame` (1080px), so the site name and nav sit in the same place on every page. The home page is a four-column grid under the intro: the reel (square, two columns by two rows), six posts, and the record. Each post is a figure: a framed stage holding one working demo from the post (`app/_components/post-preview.tsx`), with the title under it. Only the title is a link, so the demo stays usable. Every demo there waits for input. Two columns below 900px, one below 560px.
+The header, the footer, the home page and case studies use `--frame` (1080px), so the site name and nav sit in the same place on every page.
+
+The home page is the intro, the work, the writing and the record. The work is one feature (`components/work/effort-keeper-feature.tsx`): a list of moments and one square frame, which shows the first moment until you point at another. The writing is three columns of figures: a framed stage holding one working demo from the post (`app/_components/post-preview.tsx`), with the title under it. Only the title is a link, so the demo stays usable. Every demo there waits for input. Two columns below 900px, one below 560px. Each role in the record opens in place.
+
+## Case studies
+
+`app/work/effort-keeper` is figures, then an index. Data is in its `_data` folder.
+
+- **Clips take turns.** `components/work/clip.tsx` plays muted, one at a time (`turns.ts`): when a clip ends, the next one on screen starts. Pointing at one gives it the turn. Sound is opt-in, there is always a pause button, and nothing plays by itself under reduced motion. Files load when the clip is within 300px of the screen.
+- **Working pieces** (`play-frame.tsx`) are small static pages in `public/work/effort-keeper/play`, in a sandboxed frame, loaded within 400px of the screen. They let vertical swipes scroll the page.
+- **The index** (`clip-index.tsx`) is every clip as text with one player, beside the list from 860px, in a dialog below that. `#clip-<id>` opens a clip.
+- **The buddies** (`buddies.tsx`) and the page's own theme switch (`claw-theme.tsx`) only move when touched. The theme switch falls back to the circle when the browser has no view transitions or its pictures haven't loaded, and to nothing under reduced motion.
+- To add a clip: put `<id>-light.mp4`, `<id>-dark.mp4` (528px wide) and their first frames as `.webp` in `public/work/effort-keeper/clips`, and a row in `_data/clips.ts`.
 
 ## Type
 
-Geist Sans and Geist Mono, used through role tokens. Newsreader (`--font-serif`) is the site's voice: the home intro, the figure titles and post titles, nowhere else. Each size has exactly one line height; apply a role with `font: var(--type-body)` and adjust only the weight.
+Geist Sans and Geist Mono, used through role tokens. Newsreader (`--font-serif`) is the site's voice: the home intro and its section titles, case study titles, figure titles, clip names and post titles, nowhere else. Each size has exactly one line height; apply a role with `font: var(--type-body)` and adjust only the weight.
 
 | Token | Size / line height | Use |
 | --- | --- | --- |
-| `--type-hero` | 26–36 / 1.24, serif | Home intro (rem, follows the reader's font size) |
-| `--type-figure` | 20 / 1.3, 500, serif | Home figure titles |
+| `--type-hero` | 26–36 / 1.24, serif | Home intro, home and case study titles (rem, follows the reader's font size) |
+| `--type-figure` | 20 / 1.3, 500, serif | Figure titles, clip names |
 | `--type-display` | 32 / 1.2, 500, serif | Post title (rem) |
 | `--type-title` | 22 / 30, 500 | Page title |
 | `--type-heading` | 20 / 28, 600 | Section heading in a post |

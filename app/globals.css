@@ -345,3 +345,22 @@ svg {
     clip-path: circle(var(--transition-r) at var(--transition-x) var(--transition-y));
   }
 }
+
+/* The Effort Keeper page's own theme switch (components/work/claw-theme.tsx).
+   The hold only keeps the transition open while script moves --claw. */
+
+@keyframes claw-hold {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+
+html[data-claw]::view-transition-new(root) {
+  animation: claw-hold 4s;
+  clip-path: var(--claw);
+}
+
+::view-transition-new(claw) {
+  animation: none;
+}

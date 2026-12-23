@@ -1,0 +1,36 @@
+.line {
+  display: flex;
+  align-items: flex-end;
+}
+
+/* The drawing has air around it; the button is the figure itself. */
+.buddy {
+  position: relative;
+  width: var(--buddy, 72px);
+  height: calc(var(--buddy, 72px) * 0.86);
+  border-radius: 12px;
+  touch-action: none;
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+.buddy:active {
+  z-index: 2;
+  cursor: grabbing;
+}
+
+.buddy img {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 140%;
+  max-width: none;
+  height: auto;
+  margin-left: -70%;
+  /* The feet are 11% above the edge of the drawing. */
+  margin-bottom: -15.5%;
+  transform-origin: 50% 89%;
+  pointer-events: none;
+}
