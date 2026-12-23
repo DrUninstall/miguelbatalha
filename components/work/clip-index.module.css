@@ -1,0 +1,200 @@
+.index {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 72px;
+  align-items: start;
+  scroll-margin-top: 24px;
+}
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.heading {
+  font: var(--type-caption);
+  color: rgb(var(--text-weak));
+}
+
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 22px;
+  margin-top: 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.pick {
+  position: relative;
+  padding-block: 5px;
+  border-radius: 2px;
+  font: var(--type-figure);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-align: left;
+  color: rgb(var(--text-strong));
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 150ms ease;
+}
+
+.pick[aria-current] {
+  font-weight: 500;
+  text-decoration-color: rgb(var(--text-strong));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pick:not([aria-current]):hover {
+    text-decoration-color: rgb(var(--text-strong) / 0.35);
+  }
+}
+
+@media (pointer: coarse) {
+  .names {
+    gap: 0 20px;
+  }
+
+  .pick {
+    padding-block: 9px;
+  }
+}
+
+/* The whole player fits a short window: the clip gives up width first. */
+.side {
+  position: sticky;
+  top: 24px;
+  width: min(300px, calc((100dvh - 200px) * 0.46));
+  min-width: 200px;
+  justify-self: end;
+}
+
+.about {
+  margin-top: 14px;
+}
+
+/* Room for two lines, so the buttons stay put from clip to clip. */
+.text {
+  min-height: 70px;
+}
+
+.name {
+  font: var(--type-figure);
+  letter-spacing: -0.01em;
+}
+
+.line {
+  margin-top: 2px;
+  font: var(--type-small);
+  color: rgb(var(--text-weak));
+}
+
+.tools {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tool {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 32px;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: var(--type-caption);
+  color: rgb(var(--text-weak));
+  background: rgb(var(--background-base));
+  box-shadow: var(--ring-weak);
+  transition:
+    color 150ms ease,
+    box-shadow 150ms ease,
+    transform 100ms ease;
+}
+
+.tool::before {
+  content: "";
+  position: absolute;
+  inset: -7px -3px;
+}
+
+.tool:active {
+  transform: scale(0.96);
+}
+
+.tool svg {
+  width: 14px;
+  height: 14px;
+}
+
+.copy {
+  margin-left: auto;
+  padding-inline: 10px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tool:hover {
+    color: rgb(var(--text-strong));
+    box-shadow: var(--ring-weak-hover);
+  }
+}
+
+.dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  max-width: none;
+  max-height: none;
+  color: inherit;
+  background: transparent;
+  overscroll-behavior: contain;
+}
+
+.dialog::backdrop {
+  background: rgb(var(--background-base));
+}
+
+.sheet {
+  position: relative;
+  width: min(calc(100vw - 48px), calc((100dvh - 230px) * 0.46));
+  min-width: 220px;
+}
+
+.sheet .text {
+  text-wrap: pretty;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+}
+
+@media (max-width: 859px) {
+  .index {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    display: none;
+  }
+}
+
+@media (min-width: 860px) {
+  .dialog {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .pick[aria-current] {
+    text-decoration-color: Highlight;
+  }
+}
