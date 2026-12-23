@@ -52,15 +52,15 @@ The home page is the intro, the work, the writing and the record. The work is th
 
 ## Type
 
-Geist Sans and Geist Mono, used through role tokens. Newsreader (`--font-serif`) is the site's voice: the home intro and its section titles, case study titles, figure titles, clip names and post titles, nowhere else. Each size has exactly one line height; apply a role with `font: var(--type-body)` and adjust only the weight.
+Allo (Josh Puckett, SIL OFL 1.1) for everything and Geist Mono for code, used through role tokens. Allo's roundness is fixed at 0, its sharpest, in `app/fonts/allo-sharp.woff2`; `scripts/build-allo.py` builds that file, and the licence is next to it. It has weights 400 to 600 only. Each size has exactly one line height; apply a role with `font: var(--type-body)` and adjust only the weight.
 
 | Token | Size / line height | Use |
 | --- | --- | --- |
-| `--type-hero` | 26–36 / 1.24, serif | Home intro, home and case study titles (rem, follows the reader's font size) |
-| `--type-figure` | 20 / 1.3, 500, serif | Figure titles, clip names |
-| `--type-display` | 32 / 1.2, 500, serif | Post title (rem) |
+| `--type-hero` | 24–32 / 1.25, 500 | Home intro, home and case study titles (rem, follows the reader's font size) |
+| `--type-figure` | 17 / 1.4, 500 | Figure titles, clip names |
+| `--type-display` | 30 / 1.2, 600 | Post title (rem) |
 | `--type-title` | 22 / 30, 500 | Page title |
-| `--type-heading` | 20 / 28, 600 | Section heading in a post |
+| `--type-heading` | 20 / 28, 600 | Section heading, on every page |
 | `--type-body` | 16 / 28 | Reading text |
 | `--type-row` | 15 / 24 | List rows, links, site name |
 | `--type-small` | 14 / 22 | Metadata, descriptions, nav |

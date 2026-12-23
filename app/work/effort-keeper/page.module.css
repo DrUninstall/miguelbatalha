@@ -5,7 +5,7 @@
 .say {
   font: var(--type-hero);
   font-weight: 400;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.014em;
   text-wrap: pretty;
 }
 
@@ -106,7 +106,7 @@
 }
 
 .heading {
-  font: var(--type-hero);
+  font: var(--type-heading);
   letter-spacing: -0.012em;
 }
 

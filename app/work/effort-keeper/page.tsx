@@ -135,7 +135,7 @@ export default function EffortKeeperPage() {
           thrown paint, the typo check and the menu that asks started from{" "}
           <Out href="https://www.familyui.com">Family</Out>. <Out href="https://design.zhazhalab.com">Zhazhalab</Out>{" "}
           and <Out href="https://feralui.dev">FeralUI</Out> were references for the toys. The buddies, the art and the code are Effort
-          Keeper&apos;s own. The app&apos;s typeface is Allo, by <Out href="https://joshpuckett.me">Josh Puckett</Out>.
+          Keeper&apos;s own. The typeface, here and in the app, is Allo, by <Out href="https://joshpuckett.me">Josh Puckett</Out>.
         </p>
       </section>
     </main>
