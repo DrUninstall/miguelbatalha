@@ -54,3 +54,43 @@
   font-size: 0.875em;
   color: rgb(var(--text-strong));
 }
+
+/* On phones each row is its own block, with the column name beside each value.
+   The header row stays for screen readers. */
+@media (max-width: 559px) {
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table tbody tr {
+    display: block;
+    padding-block: 12px;
+    border-bottom: 1px solid rgb(var(--stroke-color-weak));
+  }
+
+  .table tbody th,
+  .table tbody td {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    justify-items: start;
+    padding: 2px 0;
+    border-bottom: 0;
+  }
+
+  .table tbody th {
+    display: block;
+  }
+
+  .table tbody td {
+    color: rgb(var(--text-strong));
+  }
+
+  .table tbody td::before {
+    content: attr(data-label) / "";
+    color: rgb(var(--text-weak));
+  }
+}

@@ -9,12 +9,12 @@ export default function NotFound() {
     <main className={site.page}>
       <h1 className={styles.title}>Page not found</h1>
       <p className={styles.lede}>
-        This address doesn’t match anything here. It may have moved when the
+        This address doesn&apos;t match anything here. It may have moved when the
         site was rebuilt.
       </p>
       <p className={styles.links}>
-        <Link href="/">Home</Link>
-        <Link href="/blog/">Writing</Link>
+        <Link href="/" className={site.tap}>Home</Link>
+        <Link href="/blog/" className={site.tap}>Writing</Link>
       </p>
     </main>
   );

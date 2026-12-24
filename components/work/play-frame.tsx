@@ -14,11 +14,14 @@ export function PlayFrame({
   title,
   poster,
   again,
+  first,
 }: {
   src: string;
   title: string;
   poster: string;
   again?: boolean;
+  /** On the first screen: its picture is fetched with the page, and phones get their own (<poster>-phone-<theme>.webp). */
+  first?: boolean;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
@@ -66,9 +69,29 @@ export function PlayFrame({
         {
           "--poster-light": `url("${asset(`${poster}-light.webp`)}")`,
           "--poster-dark": `url("${asset(`${poster}-dark.webp`)}")`,
+          ...(first && {
+            "--phone-light": `url("${asset(`${poster}-phone-light.webp`)}")`,
+            "--phone-dark": `url("${asset(`${poster}-phone-dark.webp`)}")`,
+          }),
         } as CSSProperties
       }
     >
+      {first &&
+        (["light", "dark"] as const).flatMap((scheme) =>
+          [
+            { file: `${poster}-${scheme}.webp`, width: "(min-width: 720px)" },
+            { file: `${poster}-phone-${scheme}.webp`, width: "(max-width: 719px)" },
+          ].map(({ file, width }) => (
+            <link
+              key={file}
+              rel="preload"
+              as="image"
+              fetchPriority="high"
+              href={asset(file)}
+              media={`(prefers-color-scheme: ${scheme}) and ${width}`}
+            />
+          ))
+        )}
       {address && (
         <iframe
           ref={frame}

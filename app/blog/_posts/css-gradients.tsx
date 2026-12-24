@@ -12,15 +12,15 @@ export default function CssGradients() {
     <>
       <p>
         The first draft of this post said that <code>linear-gradient(red, blue)</code>{" "}
-        goes through a muddy brown in the middle. It doesn’t. The midpoint is{" "}
-        <code>rgb(128 0 128)</code>, a dark purple. I’d repeated something I’d
+        goes through a muddy brown in the middle. It doesn&apos;t. The midpoint is{" "}
+        <code>rgb(128 0 128)</code>, a dark purple. I&apos;d repeated something I&apos;d
         read instead of checking, which is a bad habit in a post about getting
         colour right.
       </p>
       <p>
-        The underlying point still holds, and it’s the most useful thing in
+        The underlying point still holds, and it&apos;s the most useful thing in
         here: <em>how</em> a gradient mixes colours is a choice now, and the
-        default isn’t always the right one.
+        default isn&apos;t always the right one.
       </p>
 
       <h2>Three shapes</h2>
@@ -40,7 +40,7 @@ export default function CssGradients() {
         A gradient between two colours is a path through a colour space, and
         the default space depends on how you wrote the stops. If every stop is
         a legacy colour (hex, <code>rgb()</code>, <code>hsl()</code> or a
-        named colour), it’s sRGB, and the path is a straight line through the
+        named colour), it&apos;s sRGB, and the path is a straight line through the
         RGB cube. Blue <code>#0000ff</code> and yellow <code>#ffff00</code>{" "}
         sit on opposite corners of that cube, so the line runs straight
         through the grey in the middle: <code>rgb(128 128 128)</code>. If any
@@ -55,7 +55,7 @@ export default function CssGradients() {
 background: linear-gradient(to right in oklab, blue, yellow);
 background: linear-gradient(to right in oklch, blue, yellow);
 `}</Code>
-      <p>The two “ok” spaces solve different problems:</p>
+      <p>The two &quot;ok&quot; spaces solve different problems:</p>
       <ul>
         <li>
           <strong>oklab</strong> is built so that equal steps look like equal
@@ -75,12 +75,12 @@ background: linear-gradient(to right in oklch, blue, yellow);
         </li>
       </ul>
       <p>
-        Clipping isn’t graceful. A clipped colour shifts in hue and lightness,
+        Clipping isn&apos;t graceful. A clipped colour shifts in hue and lightness,
         and where the path comes back inside the gamut you get a hard seam: the
         sharp edge in the green on the blue → yellow oklch row below. The fixes
-        are to lower the endpoints’ chroma until the whole path fits, or to add
+        are to lower the endpoints&apos; chroma until the whole path fits, or to add
         a mid stop you picked yourself inside sRGB. A mid stop leaves a soft
-        corner of its own, but that’s the smaller problem.
+        corner of its own, but that&apos;s the smaller problem.
       </p>
       <p>
         oklch also has to choose a direction round the hue wheel. By default it
@@ -117,33 +117,33 @@ background: linear-gradient(to right in oklch decreasing hue, blue, yellow);
       </Demo>
       <p>
         How I choose now: oklab when the two colours are related and I want
-        the blend to stay between them, oklch when I want saturation and I’m
+        the blend to stay between them, oklch when I want saturation and I&apos;m
         happy with the detour. The midpoint swatch is how I check. If it
         surprises me, I add a stop.
       </p>
       <p>
-        There’s one case where that check misses: oklch with white, black or a
+        There&apos;s one case where that check misses: oklch with white, black or a
         grey as a stop. Those have no hue (the spec calls it powerless), so the
         hue should come from the other stop. <code>color-mix()</code> does
-        that. Chrome’s gradients don’t: in oklch, <code>#fff</code> →{" "}
+        that. Chrome&apos;s gradients don&apos;t: in oklch, <code>#fff</code> →{" "}
         <code>#f00</code> renders <code>rgb(241 182 89)</code> at the middle,
         an orange detour, while <code>color-mix()</code> gives{" "}
-        <code>rgb(255 161 145)</code>, a pink. I’ve only measured this in
-        Chrome. For a fade to a neutral I use oklab, where there’s no hue to
+        <code>rgb(255 161 145)</code>, a pink. I&apos;ve only measured this in
+        Chrome. For a fade to a neutral I use oklab, where there&apos;s no hue to
         get wrong.
       </p>
       <p>
         One gotcha with fallbacks. If the gradient comes through a CSS
-        variable and the browser doesn’t support the <code>in</code> syntax, the
-        whole declaration becomes invalid when it’s computed, and the element
-        gets no background at all. It doesn’t fall back to sRGB on its own.
+        variable and the browser doesn&apos;t support the <code>in</code> syntax, the
+        whole declaration becomes invalid when it&apos;s computed, and the element
+        gets no background at all. It doesn&apos;t fall back to sRGB on its own.
         The demo uses <code>@supports</code> to redeclare the plain version for
         those browsers.
       </p>
 
       <h2>Animating a gradient</h2>
       <p>
-        You can’t transition one gradient into another: the browser treats
+        You can&apos;t transition one gradient into another: the browser treats
         gradient images as not interpolable, so it swaps them in one step.
         There are two ways round it. The first is to animate the values the
         gradient reads instead of the gradient. Register a custom property
@@ -167,7 +167,7 @@ background: linear-gradient(to right in oklch decreasing hue, blue, yellow);
         The swatches in the first demo use this. <code>--pointer-x</code> and{" "}
         <code>--pointer-y</code> are registered as numbers, so when the pointer
         leaves or you press an arrow key they ease to the new position instead
-        of jumping. While the pointer is over a swatch there’s no transition,
+        of jumping. While the pointer is over a swatch there&apos;s no transition,
         so it tracks one to one.
       </p>
       <p>
@@ -189,25 +189,25 @@ background: linear-gradient(to right in oklch decreasing hue, blue, yellow);
         The gradient starts and ends on the same colour, and a position of
         200% on a 200%-wide tile is exactly one tile, so the last frame
         matches the first and the loop never jumps. Earlier versions ran back
-        and forth, which always looks like it’s breathing rather than flowing.
+        and forth, which always looks like it&apos;s breathing rather than flowing.
       </p>
       <Demo loop caption="12 seconds per loop. With reduced motion on, it shows one still frame.">
         <AnimatedGradient />
       </Demo>
       <p>
         The cost: moving a background repaints the element every frame. It
-        isn’t a compositor animation. On a card this size that’s nothing. On a
-        full-screen hero, I’d check the frame rate on a cheap laptop first.
+        isn&apos;t a compositor animation. On a card this size that&apos;s nothing. On a
+        full-screen hero, I&apos;d check the frame rate on a cheap laptop first.
       </p>
 
       <h2>A rotating border with @property</h2>
       <p>
         The same registration turns a conic gradient into a spinning border.
-        It’s one element: a transparent 2px border, and two background layers.
+        It&apos;s one element: a transparent 2px border, and two background layers.
         The card colour is clipped to the padding box, and the conic gradient
         fills the border box, so it only shows through the border. The card
         colour is written as a one-colour gradient because{" "}
-        <code>background-color</code> can’t take its own clip box.
+        <code>background-color</code> can&apos;t take its own clip box.
       </p>
       <Code label="gradient-demos.module.css">{`
 @property --angle {
@@ -241,7 +241,7 @@ background: linear-gradient(to right in oklch decreasing hue, blue, yellow);
         This keeps the real <code>border-radius</code>.{" "}
         <code>border-image</code> takes a gradient directly, but it ignores{" "}
         <code>border-radius</code>, so the corners come out square. If the card
-        needs to be see-through inside, there’s no opaque layer to cover the
+        needs to be see-through inside, there&apos;s no opaque layer to cover the
         middle of the gradient. Then the gradient goes on a pseudo-element, and{" "}
         <code>mask-composite: exclude</code> cuts the middle out.
       </p>
@@ -272,7 +272,7 @@ background:
         The other tiles use the same idea: a <code>repeating-linear-gradient</code>{" "}
         of translucent stripes over a colour sweep, an SVG noise texture over a
         gradient for grain, and a frosted panel. The frosted one taught me
-        something obvious in hindsight: <code>backdrop-filter</code> blurs what’s
+        something obvious in hindsight: <code>backdrop-filter</code> blurs what&apos;s
         behind the element, and the first version had nothing behind it. It
         was a white box on a white card. Now it sits over hard-edged shapes, so
         you can see the blur working.
@@ -299,14 +299,14 @@ background: linear-gradient(
 );
 `}</Code>
       <p>
-        Big, subtle gradients band: 8 bits per channel don’t have enough
+        Big, subtle gradients band: 8 bits per channel don&apos;t have enough
         values across a dark, low-contrast range, and you see steps. A faint
         noise layer, like the grain tile above, dithers them away. Separately,
         a plain two-stop ramp starts and stops abruptly, which reads as a line
         at each end; a few extra stops following an easing curve soften that.
       </p>
       <p>
-        Text on a gradient has no single background colour, so there’s no
+        Text on a gradient has no single background colour, so there&apos;s no
         single contrast number. Measure the text against the lightest and the
         darkest point that sits under it. Both have to pass.
       </p>
@@ -315,8 +315,8 @@ background: linear-gradient(
       <p>
         I used to think of gradients as decoration you get right by eye.
         Picking the colour space and checking the midpoint turned it into
-        something I can reason about. It’s one keyword and a{" "}
-        <code>color-mix()</code> to check it. I’m still not sure oklch is
+        something I can reason about. It&apos;s one keyword and a{" "}
+        <code>color-mix()</code> to check it. I&apos;m still not sure oklch is
         always the right default for UI. It can be too vivid for subtle
         surfaces. But I now choose the space deliberately instead of taking
         whatever default the stop syntax happens to imply.

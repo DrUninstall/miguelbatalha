@@ -46,6 +46,8 @@
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
+  /* Rings are wider than the button, past the site-wide svg cap. */
+  max-width: none;
   pointer-events: none;
   flex-shrink: 0;
   animation: ringsIn var(--duration-normal) var(--ease-out-cubic);

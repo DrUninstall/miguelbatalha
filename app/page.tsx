@@ -23,7 +23,7 @@ export default function Home() {
           .
         </h1>
         <p className={`${styles.say} ${styles.soft}`}>
-          On the side I’m building{" "}
+          On the side I&apos;m building{" "}
           <Link href="/work/effort-keeper/">Effort Keeper</Link>{" "}
           and writing about how interfaces move.
         </p>
@@ -34,7 +34,7 @@ export default function Home() {
               <li key={link.label}>
                 <a
                   href={link.href}
-                  className={styles.link}
+                  className={`${styles.link} ${site.tap}`}
                   {...(external && { target: "_blank", rel: "noreferrer" })}
                 >
                   {link.label}
@@ -52,6 +52,7 @@ export default function Home() {
             src="/work/effort-keeper/play/island/index.html"
             title="The island from Effort Keeper. Push it, or press a place to go closer."
             poster="/work/effort-keeper/play/island"
+            first
           />
         </div>
         <div className={styles.about}>
@@ -64,7 +65,7 @@ export default function Home() {
               thing you keep up with gets a place on the island. You can push it.
             </p>
           </div>
-          <Link href="/work/effort-keeper/" className={list.more}>
+          <Link href="/work/effort-keeper/" className={`${list.more} ${site.tap}`}>
             See more of it <span aria-hidden="true">→</span>
           </Link>
         </div>
@@ -76,7 +77,7 @@ export default function Home() {
           <h2 id="writing" className={styles.heading}>
             Writing
           </h2>
-          <Link href="/blog/" className={list.more}>
+          <Link href="/blog/" className={`${list.more} ${site.tap}`}>
             All writing <span aria-hidden="true">→</span>
           </Link>
         </div>

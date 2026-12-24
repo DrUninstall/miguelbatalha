@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { share } from "@/lib/share";
 import { formatDate } from "@/lib/utils";
 import site from "@/components/site/site.module.css";
 import list from "@/components/site/list.module.css";
 import { blogPosts } from "./_data/posts";
 import styles from "./page.module.css";
 
+const description = "Notes on interface design, motion, and the details that make interfaces hold up.";
+
 export const metadata: Metadata = {
   title: "Writing",
-  description: "Notes on interface design, motion, and the details that make interfaces hold up.",
-  alternates: { canonical: "/blog/" },
+  description,
+  ...share("/blog/", "Writing", description, "/og/writing.png"),
 };
 
 export default function BlogPage() {

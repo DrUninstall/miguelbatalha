@@ -36,7 +36,9 @@ One global rule draws focus as a 2px brand `outline` with a 2px offset. It's an 
 
 One reading column: `--measure` (540px) plus `--gutter` (24px) either side. Post demos break out wider on larger screens.
 
-The header, the footer, the home page and case studies use `--frame` (1080px), so the site name and nav sit in the same place on every page.
+The header, the footer, the home page and case studies use `--frame` (1080px), so the site name and nav sit in the same place on every page. The nav is Effort Keeper, Writing and the theme switch, and drops under the name below 350px. The footer has LinkedIn, GitHub and Email on every page.
+
+A link that stands alone takes `site.tap` for a 44px high tap target. The last post leads back to the first.
 
 The home page is the intro, the work, the writing and the record. The work is the working island in a wide frame (`components/work/play-frame.tsx`), a short text, and four clips as whole phone screens (`components/work/clip-tiles.tsx`, `row`), which scroll sideways below 720px. The writing is two columns of links, each a title over its description, one column below 720px. The post demos live in the posts. Each role in the record opens in place.
 
@@ -44,8 +46,8 @@ The home page is the intro, the work, the writing and the record. The work is th
 
 `app/work/effort-keeper` is two working pieces, two clips, twelve tiles (`clip-tiles.tsx`, chosen by `picked`), then the index inside a disclosure. Data is in its `_data` folder.
 
-- **Clips take turns.** `components/work/clip.tsx` plays muted, one at a time (`turns.ts`): when a clip ends, the next one on screen starts. Pointing at one gives it the turn. Sound is opt-in, there is always a pause button, and nothing plays by itself under reduced motion. Files load when the clip is within 300px of the screen.
-- **Working pieces** (`play-frame.tsx`) are small static pages in `public/work/effort-keeper/play`, in a sandboxed frame, loaded within 400px of the screen. They let vertical swipes scroll the page.
+- **Clips take turns.** `components/work/clip.tsx` plays muted, one at a time (`turns.ts`): when a clip ends, the next one on screen starts. Pointing at one gives it the turn. Sound is opt-in, there is always a pause button named after its clip, and nothing plays by itself under reduced motion. Files load when the clip is within 300px of the screen.
+- **Working pieces** (`play-frame.tsx`) are small static pages in `public/work/effort-keeper/play`, in a sandboxed frame, loaded within 400px of the screen. `first` marks one on the first screen: its picture is preloaded, and phones get their own `<poster>-phone-<theme>.webp`, because the frame has another shape there. They let vertical swipes scroll the page.
 - **The index** (`clip-index.tsx`) is every clip as text with one player, beside the list from 860px, in a dialog below that. `#clip-<id>` opens a clip.
 - **The buddies** (`buddies.tsx`) and the page's own theme switch (`claw-theme.tsx`, also run by the button in `lights.tsx`) only move when touched. The theme switch falls back to the circle when the browser has no view transitions or its pictures haven't loaded, and to nothing under reduced motion.
 - To add a clip: put `<id>-light.mp4`, `<id>-dark.mp4` (528px wide) and their first frames as `.webp` in `public/work/effort-keeper/clips`, and a row in `_data/clips.ts`.
@@ -54,11 +56,13 @@ The home page is the intro, the work, the writing and the record. The work is th
 
 Allo (Josh Puckett, SIL OFL 1.1) for everything and Geist Mono for code, used through role tokens. Allo's roundness is fixed at 0, its sharpest, in `app/fonts/allo-sharp.woff2`; `scripts/build-allo.py` builds that file, and the licence is next to it. It has weights 400 to 600 only. Each size has exactly one line height; apply a role with `font: var(--type-body)` and adjust only the weight.
 
+Every role is in rem, so text follows the reader's font-size setting. The table gives the sizes in px at the default setting. `--measure` is in rem too.
+
 | Token | Size / line height | Use |
 | --- | --- | --- |
-| `--type-hero` | 24–32 / 1.25, 500 | Home intro, home and case study titles (rem, follows the reader's font size) |
+| `--type-hero` | 24–32 / 1.25, 500 | Home intro, home and case study titles |
 | `--type-figure` | 17 / 1.4, 500 | Figure titles, clip names |
-| `--type-display` | 30 / 1.2, 600 | Post title (rem) |
+| `--type-display` | 30 / 1.2, 600 | Post title |
 | `--type-title` | 22 / 30, 500 | Page title |
 | `--type-heading` | 20 / 28, 600 | Section heading, on every page |
 | `--type-body` | 16 / 28 | Reading text |
@@ -68,7 +72,7 @@ Allo (Josh Puckett, SIL OFL 1.1) for everything and Geist Mono for code, used th
 | `--type-label` | 12 / 16 | Code labels |
 | `--type-code` | 13 / 21, mono | Code blocks |
 
-The reading column is `--measure` (540px), about 70 characters a line. Dates and year ranges use `tabular-nums`.
+The reading column is `--measure` (540px), about 70 characters a line. Code wraps, with the wrapped part two characters in, so nothing hides past an edge. Dates and year ranges use `tabular-nums`.
 
 ## Motion
 
@@ -80,3 +84,11 @@ The reading column is `--measure` (540px), about 70 characters a line. Dates and
 - Infinite loops and JS-driven animations check `useReducedMotion()`; `MotionConfig` only stops transform and layout animations.
 - `prefers-reduced-motion` collapses CSS durations globally, and `MotionConfig reducedMotion="user"` does the same for Framer Motion.
 - The theme switch grows the new theme as a circle from the toggle (View Transitions API), skipped under reduced motion.
+
+## Sharing
+
+Every page has its own share image in `app/og/[image]/route.tsx`, drawn by `app/_og/og.tsx` in Allo. The Effort Keeper card is the name over the island (`app/_og/island.jpg`). A new page passes its address, title and image to `share()` in `lib/share.ts`, or it inherits the home page's card.
+
+## Words
+
+British spelling (colour, favourite) and straight quotes and apostrophes.

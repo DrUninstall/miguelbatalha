@@ -161,7 +161,7 @@ const retry = () =>
   toast.promise(wait(1200), {
     loading: "Reconnecting…",
     success: "Connected",
-    error: "Still can’t reach the server",
+    error: "Still can't reach the server",
   });
 
 export function ToastDemo() {
@@ -172,7 +172,7 @@ export function ToastDemo() {
       </Button>
       <Button
         size="small"
-        onClick={() => toast.error("Couldn’t reach the server.", { action: { label: "Retry", onClick: retry } })}
+        onClick={() => toast.error("Couldn't reach the server.", { action: { label: "Retry", onClick: retry } })}
       >
         Error
       </Button>
@@ -199,7 +199,7 @@ export function IconsDemo() {
   const [visible, setVisible] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const items: [string, React.ReactNode][] = [
-    ["Favorite", <AnimatedHeart key="heart" />],
+    ["Favourite", <AnimatedHeart key="heart" />],
     ["Star", <AnimatedStar key="star" />],
     ["Like", <LikeButton key="like" isLiked={liked} onToggle={() => setLiked(!liked)} />],
     ["Play", <PlayPauseButton key="play" isPlaying={playing} onToggle={() => setPlaying(!playing)} />],

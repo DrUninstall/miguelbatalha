@@ -8,8 +8,8 @@ export default function MotionFoundations() {
   return (
     <>
       <p>
-        “Only animate <code>transform</code> and <code>opacity</code>.” It’s the
-        first rule anyone learns about web animation, and it’s a good one. It’s
+        &quot;Only animate <code>transform</code> and <code>opacity</code>.&quot; It&apos;s the
+        first rule anyone learns about web animation, and it&apos;s a good one. It&apos;s
         also incomplete. The useful skill is knowing what you pay when you break
         it, and when that price is fine.
       </p>
@@ -45,16 +45,16 @@ export default function MotionFoundations() {
         I originally built a side-by-side demo for this: two balls, one with{" "}
         <code>will-change</code>, one without. They looked identical, because
         the browser already promotes an element for a transform transition. So
-        now it’s a paragraph. The hint only matters in narrower cases than most
+        now it&apos;s a paragraph. The hint only matters in narrower cases than most
         articles suggest.
       </p>
       <p>
-        Animation isn’t the only thing that creates layers. Any element with a 3D
+        Animation isn&apos;t the only thing that creates layers. Any element with a 3D
         transform gets its own layer for as long as it exists, moving or not.
-        The coin below sits on ten layers while it’s resting, the orbit on
-        four. That’s fine for two small demos, but it’s worth knowing the cost
-        moves, it doesn’t disappear: you trade paint work per frame for memory
-        that’s held the whole time.
+        The coin below sits on ten layers while it&apos;s resting, the orbit on
+        four. That&apos;s fine for two small demos, but it&apos;s worth knowing the cost
+        moves, it doesn&apos;t disappear: you trade paint work per frame for memory
+        that&apos;s held the whole time.
       </p>
       <p>
         Which stage you pay for is only half of it. The other half is which
@@ -69,7 +69,7 @@ export default function MotionFoundations() {
         animation stalls with it.
       </p>
       <p>
-        And “transform and opacity” is the safe list, not the complete one. In
+        And &quot;transform and opacity&quot; is the safe list, not the complete one. In
         current Chrome, <code>filter</code> and <code>backdrop-filter</code>{" "}
         animations can run on the compositor too. I still default to the two
         properties that are cheap in every engine.
@@ -108,8 +108,8 @@ export default function MotionFoundations() {
       </Demo>
       <p>
         Without <code>preserve-3d</code>, the browser flattens each child into
-        its parent’s plane, and you get a coin that squashes to a line and back.
-        It’s the most common reason a CSS flip “doesn’t work”.
+        its parent&apos;s plane, and you get a coin that squashes to a line and back.
+        It&apos;s the most common reason a CSS flip &quot;doesn&apos;t work&quot;.
       </p>
 
       <h2>An orbit that sorts its own depth</h2>
@@ -145,16 +145,16 @@ export default function MotionFoundations() {
         <OrbitAnimation />
       </Demo>
       <p>
-        The first version had a bug that’s easy to miss: all the positioning
+        The first version had a bug that&apos;s easy to miss: all the positioning
         lived inside the keyframes. Turn animation off and the moon lost its
         offset and sat in the middle of the planet. Now the element has a base
         transform of its own, a pose with the moon just in front of the planet.
         If motion is optional, the still frame is part of the design.
       </p>
       <p>
-        That fix has a catch, and it’s why the keyframes above spell out a{" "}
+        That fix has a catch, and it&apos;s why the keyframes above spell out a{" "}
         <code>from</code>. Leave it out and the browser starts each loop from
-        the element’s own transform, the 20° pose. The moon would travel from
+        the element&apos;s own transform, the 20° pose. The moon would travel from
         20° to 360°, then snap back to 20° every six seconds.
       </p>
 
@@ -180,7 +180,7 @@ export default function MotionFoundations() {
       <p>
         <code>backwards</code> keeps each letter hidden during its delay. Keep
         the delay short enough and the eye reads one motion instead of ten
-        little ones. For “Animations”, the last letter starts at 270ms, and
+        little ones. For &quot;Animations&quot;, the last letter starts at 270ms, and
         the <code>min()</code> caps it there: in a longer line, everything past
         the tenth letter arrives together instead of queueing. The whole word
         is in place about a second after it starts. My first version ran each
@@ -196,17 +196,17 @@ export default function MotionFoundations() {
         some screen readers spell it out, so the letters are{" "}
         <code>aria-hidden</code> and the real word sits in visually hidden
         text. Putting each letter in its own <code>inline-block</code> also
-        throws away kerning: at 44px, “Animations” came out about 6px wider
+        throws away kerning: at 44px, &quot;Animations&quot; came out about 6px wider
         than the same word set normally. So when the last letter lands, the
         component swaps the spans for the plain word. The word tightens by a
-        few pixels at that moment, which I’d take over a word that stays
-        mis-set for as long as it’s on screen. And the site’s
+        few pixels at that moment, which I&apos;d take over a word that stays
+        mis-set for as long as it&apos;s on screen. And the site&apos;s
         reduced-motion rule shortens durations but not delays, so the letters
         still popped in one by one. With reduced motion on, the component skips
         the letters and shows the plain word.
       </p>
       <p>
-        I’d also be careful where I use it. It works on a heading someone sees
+        I&apos;d also be careful where I use it. It works on a heading someone sees
         once, like the top of a landing page. Anything people read every day
         should just be there. Nobody wants to wait a second for a label they
         already know.
@@ -214,23 +214,23 @@ export default function MotionFoundations() {
 
       <h2>The exception: hold to delete</h2>
       <p>
-        Here’s where I break the rule on purpose. A red layer wipes across the
+        Here&apos;s where I break the rule on purpose. A red layer wipes across the
         button while you hold it, and that wipe is a <code>clip-path</code>{" "}
         transition. That means a repaint every frame, on the main thread.
-        Chrome’s Performance panel flags it as an animation it couldn’t
+        Chrome&apos;s Performance panel flags it as an animation it couldn&apos;t
         composite and names <code>clip-path</code> as the reason. The area is
         one small button for 1.5 seconds, and the wipe <em>is</em> the
-        progress bar, so I’m fine paying for it.
+        progress bar, so I&apos;m fine paying for it.
       </p>
       <p>
-        I didn’t pick <code>clip-path</code> to be difficult. The label turns
+        I didn&apos;t pick <code>clip-path</code> to be difficult. The label turns
         white exactly where the red edge passes it, so the red layer is a
         second copy of the whole button, text included. A{" "}
         <code>scaleX</code> would squash that text into a sliver on the left.
         Clipping is the only way to show part of it at full size.
       </p>
       <p>
-        The important part isn’t the animation. The wipe is only a picture; a
+        The important part isn&apos;t the animation. The wipe is only a picture; a
         timer decides when the hold succeeds:
       </p>
       <Code label="hold-to-delete.tsx">{`
@@ -252,16 +252,16 @@ const cancelHold = () => {
         finger or a second key starts a second timer, and after you let go the
         first one still fires and deletes the thing. The same{" "}
         <code>HOLD_MS</code> goes to the stylesheet as a custom property,{" "}
-        <code>--hold-duration</code>, so the timer and the wipe can’t drift
+        <code>--hold-duration</code>, so the timer and the wipe can&apos;t drift
         apart.
       </p>
       <p>
         That split pays off with reduced motion. The site collapses transition
         durations, so if the animation were the source of truth, the hold would
         finish instantly. Instead the timer still takes 1.5 seconds and the
-        wipe keeps running at the same linear speed. It’s a progress bar
+        wipe keeps running at the same linear speed. It&apos;s a progress bar
         moving inside a button, not something travelling across the screen,
-        and without it you’d have no
+        and without it you&apos;d have no
         idea how much longer to hold. My first version turned it off and
         filled the button instantly, which removed exactly that information.
       </p>
@@ -276,34 +276,34 @@ const cancelHold = () => {
       </p>
       <p>
         Now the part I should have started with: most of the time you
-        shouldn’t build this. Delete right away and show an undo for a few
+        shouldn&apos;t build this. Delete right away and show an undo for a few
         seconds instead. That costs nobody 1.5 seconds on every delete, only
         the person who made the mistake pays anything, and it works with a
         single click. That last part matters, because screen reader users in
-        browse mode activate buttons with one synthetic click, so they can’t
+        browse mode activate buttons with one synthetic click, so they can&apos;t
         hold at all. Undo just works for them.
       </p>
       <p>
-        A hold earns its friction only when there’s nothing to undo, like
+        A hold earns its friction only when there&apos;s nothing to undo, like
         deleting an account, and then the label should say exactly what goes.
-        “Hold to delete” doesn’t; “Hold to delete account” does. I still
-        haven’t solved the screen reader case for the hold itself. The likely
+        &quot;Hold to delete&quot; doesn&apos;t; &quot;Hold to delete account&quot; does. I still
+        haven&apos;t solved the screen reader case for the hold itself. The likely
         answer is a second confirmation path, not a shorter hold.
       </p>
 
       <h2>What I check now</h2>
       <p>
-        I don’t treat the rule as a law anymore. I ask four questions: which
+        I don&apos;t treat the rule as a law anymore. I ask four questions: which
         stage am I paying for (layout, paint, or just composite), which thread
         runs it (the compositor, or the main thread every frame), how much of
         the screen does it cover, and how long does it run. A full-width{" "}
         <code>height</code> animation on every scroll is a real problem. A
-        1.5-second <code>clip-path</code> on one button isn’t.
+        1.5-second <code>clip-path</code> on one button isn&apos;t.
       </p>
       <p>
-        I don’t guess at the answers either. In Chrome DevTools, Rendering →
+        I don&apos;t guess at the answers either. In Chrome DevTools, Rendering →
         Paint flashing shows what repaints as it happens, and the Performance
-        panel lists the animations it couldn’t composite and says why. The
+        panel lists the animations it couldn&apos;t composite and says why. The
         rule gets you most of the way, and those four questions cover the
         rest.
       </p>

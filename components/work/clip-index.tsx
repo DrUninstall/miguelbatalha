@@ -57,6 +57,7 @@ export function ClipIndex() {
       key={clip.id}
       src={files(clip, "mp4")}
       poster={files(clip, "webp")}
+      name={clip.title}
       label={`${clip.title}. ${clip.line}`}
       ratio="880 / 1912"
     />

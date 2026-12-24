@@ -17,6 +17,7 @@ export type ClipSource = { light?: string; dark?: string };
 export function Clip({
   src,
   poster,
+  name,
   label,
   ratio,
   position,
@@ -25,6 +26,8 @@ export function Clip({
 }: {
   src: ClipSource;
   poster: ClipSource;
+  /** Short name, for the buttons. */
+  name: string;
   label: string;
   /** Width over height of the frame. */
   ratio: string;
@@ -152,7 +155,7 @@ export function Clip({
           <button
             type="button"
             className={styles.control}
-            aria-label="Sound"
+            aria-label={`Sound, ${name}`}
             aria-pressed={!muted}
             onClick={toggleSound}
           >
@@ -162,7 +165,7 @@ export function Clip({
         <button
           type="button"
           className={styles.control}
-          aria-label={paused ? "Play" : "Pause"}
+          aria-label={`${paused ? "Play" : "Pause"}, ${name}`}
           onClick={togglePlay}
         >
           {paused ? <Play aria-hidden /> : <Pause aria-hidden />}
