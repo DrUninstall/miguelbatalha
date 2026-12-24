@@ -43,13 +43,15 @@ export function postMetadata(slug: string): Metadata {
 export function PostPage({ slug, children }: { slug: string; children: ReactNode }) {
   const post = getPost(slug);
   const index = blogPosts.findIndex((p) => p.slug === slug);
+  // The last post leads back to the first.
   const next = blogPosts[index + 1];
+  const onward = next ?? blogPosts[0];
 
   return (
     <main className={site.page}>
       <article>
         <header className={styles.postHeader}>
-          <Link href="/blog/" className={styles.backLink}>
+          <Link href="/blog/" className={`${styles.backLink} ${site.tap}`}>
             <span aria-hidden="true">←</span> Writing
           </Link>
           <h1 className={styles.postTitle}>{post.title}</h1>
@@ -64,13 +66,11 @@ export function PostPage({ slug, children }: { slug: string; children: ReactNode
       </article>
 
       <nav className={styles.more} aria-label="More writing">
-        {next && (
-          <Link href={`/blog/${next.slug}/`} className={styles.next}>
-            <span className={styles.nextLabel}>Next</span>
-            <span className={styles.nextTitle}>{next.title}</span>
-          </Link>
-        )}
-        <Link href="/blog/" className={styles.all}>
+        <Link href={`/blog/${onward.slug}/`} className={styles.next}>
+          <span className={styles.nextLabel}>{next ? "Next" : "Back to the first"}</span>
+          <span className={styles.nextTitle}>{onward.title}</span>
+        </Link>
+        <Link href="/blog/" className={`${styles.all} ${site.tap}`}>
           All writing <span aria-hidden="true">→</span>
         </Link>
       </nav>

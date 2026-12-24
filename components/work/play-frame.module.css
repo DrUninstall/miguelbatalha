@@ -12,6 +12,16 @@
   background-image: var(--poster-dark);
 }
 
+@media (max-width: 719px) {
+  .box {
+    background-image: var(--phone-light, var(--poster-light));
+  }
+
+  :global(.dark) .box {
+    background-image: var(--phone-dark, var(--poster-dark));
+  }
+}
+
 .frame {
   display: block;
   width: 100%;

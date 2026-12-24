@@ -7,14 +7,17 @@ import { ClipIndex } from "@/components/work/clip-index";
 import { PlayFrame } from "@/components/work/play-frame";
 import { ClipTiles } from "@/components/work/clip-tiles";
 import { Lights } from "@/components/work/lights";
+import { share } from "@/lib/share";
 import { clips, picked } from "./_data/clips";
 import { goal, trim, type Moment } from "./_data/moments";
 import styles from "./page.module.css";
 
+const description = "A quota tracker for intentional effort. Two working pieces, the main moments, and every clip.";
+
 export const metadata: Metadata = {
   title: "Effort Keeper",
-  description: "A quota tracker for intentional effort. Two working pieces, the main moments, and every clip.",
-  alternates: { canonical: "/work/effort-keeper/" },
+  description,
+  ...share("/work/effort-keeper/", "Effort Keeper", description, "/og/effort-keeper.png"),
 };
 
 const PHONE = "880 / 1912";
@@ -62,7 +65,7 @@ export default function EffortKeeperPage() {
           <div>
             <dt>See it</dt>
             <dd>
-              <a href="https://effortkeeper.com" target="_blank" rel="noreferrer">
+              <a href="https://effortkeeper.com" className={site.tap} target="_blank" rel="noreferrer">
                 effortkeeper.com<span aria-hidden="true"> ↗</span>
               </a>
             </dd>
@@ -88,6 +91,7 @@ export default function EffortKeeperPage() {
             src="/work/effort-keeper/play/island/index.html"
             title="The island"
             poster="/work/effort-keeper/play/island"
+            first
           />
         </Figure>
       </div>
@@ -108,7 +112,7 @@ export default function EffortKeeperPage() {
         </Figure>
         {[goal, trim].map((moment) => (
           <Figure key={moment.id} {...moment} ratio={PHONE}>
-            <Clip src={moment.src} poster={moment.poster} label={moment.label} ratio={PHONE} />
+            <Clip src={moment.src} poster={moment.poster} name={moment.title} label={moment.label} ratio={PHONE} />
           </Figure>
         ))}
       </div>

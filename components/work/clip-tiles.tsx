@@ -18,6 +18,7 @@ export function ClipTiles({ ids, row }: { ids: string[]; row?: boolean }) {
             <Clip
               src={files("mp4")}
               poster={files("webp")}
+              name={clip.title}
               label={`${clip.title}. ${clip.line}`}
               ratio="880 / 1912"
               compact

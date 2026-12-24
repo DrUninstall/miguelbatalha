@@ -61,7 +61,7 @@
 }
 
 .tab[aria-selected="true"] {
-  color: rgb(var(--text-brand));
+  color: rgb(var(--text-strong));
 }
 
 .tabHighlight {

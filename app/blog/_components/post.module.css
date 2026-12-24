@@ -137,7 +137,7 @@
   color: rgb(var(--text-weak));
 }
 
-@media (min-width: 720px) {
+@media (min-width: 45rem) {
   .prose > .demo {
     margin-inline: -48px;
   }
@@ -152,7 +152,7 @@
   }
 }
 
-@media (min-width: 960px) {
+@media (min-width: 60rem) {
   .prose > .demo {
     margin-inline: -96px;
   }
@@ -177,7 +177,6 @@
 .code pre {
   margin: 0;
   padding: 14px 16px;
-  overflow-x: auto;
   /* A real border (not an inset shadow) so the block keeps its edge in forced colors. */
   border: 1px solid rgb(var(--stroke-color-weak));
   border-radius: 8px;
@@ -190,6 +189,14 @@
 /* The UA stylesheet sets \`code { font-family: monospace }\`; inherit the block's face. */
 .code pre code {
   font: inherit;
+}
+
+.line {
+  display: block;
+  padding-inline-start: var(--hang);
+  text-indent: calc(var(--hang) * -1);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 /* Layout helpers for arranging several controls inside one demo. */

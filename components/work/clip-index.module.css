@@ -43,7 +43,6 @@
 }
 
 .pick[aria-current] {
-  font-weight: 500;
   text-decoration-color: rgb(var(--text-strong));
 }
 

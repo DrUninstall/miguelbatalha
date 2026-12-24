@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { Pause, Play } from "lucide-react";
 import { DemoPausedContext } from "@/components/demo-pause";
 import styles from "./post.module.css";
@@ -43,33 +43,28 @@ export function Demo({
 }
 
 /**
- * A short code excerpt. `label` names the language or file. The block only
- * becomes a keyboard stop (a named region) when its lines actually overflow.
+ * A short code excerpt. `label` names the language or file. Long lines wrap, and
+ * the wrapped part sits two characters in from where its line starts.
  */
 export function Code({ children, label }: { children: string; label?: string }) {
-  const ref = useRef<HTMLPreElement>(null);
-  const [scrollable, setScrollable] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new ResizeObserver(() => setScrollable(el.scrollWidth > el.clientWidth));
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <figure className={styles.code}>
       {label && <figcaption className={styles.codeLabel}>{label}</figcaption>}
-      <pre
-        ref={ref}
-        {...(scrollable && {
-          tabIndex: 0,
-          role: "region",
-          "aria-label": `${label ?? "Code"}, scrollable`,
-        })}
-      >
-        <code>{children.trim()}</code>
+      <pre>
+        <code>
+          {children
+            .trim()
+            .split("\n")
+            .map((line, index) => (
+              <span
+                key={index}
+                className={styles.line}
+                style={{ "--hang": `${line.search(/\S|$/) + 2}ch` } as CSSProperties}
+              >
+                {`${line}\n`}
+              </span>
+            ))}
+        </code>
       </pre>
     </figure>
   );

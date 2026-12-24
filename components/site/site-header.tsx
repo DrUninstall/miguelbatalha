@@ -13,13 +13,20 @@ export function SiteHeader() {
 
   return (
     <header className={styles.header}>
-      <Link href="/" className={styles.name}>
+      <Link href="/" className={`${styles.name} ${styles.tap}`}>
         Miguel Batalha
       </Link>
       <nav className={styles.nav} aria-label="Primary">
         <Link
+          href="/work/effort-keeper/"
+          className={`${styles.navLink} ${styles.tap}`}
+          aria-current={pathname.startsWith("/work/effort-keeper") ? "page" : undefined}
+        >
+          Effort Keeper
+        </Link>
+        <Link
           href="/blog/"
-          className={styles.navLink}
+          className={`${styles.navLink} ${styles.tap}`}
           aria-current={onIndex ? "page" : inWriting ? "true" : undefined}
         >
           Writing

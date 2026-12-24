@@ -48,7 +48,7 @@ const HEART_POP = { type: "spring", stiffness: 500, damping: 15 } as const;
 
 export function AnimatedHeart({
   size = 24,
-  label = "Favorite",
+  label = "Favourite",
 }: {
   size?: number;
   label?: string;

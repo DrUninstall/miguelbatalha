@@ -10,7 +10,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 72px;
+  /* The nav drops to its own line when the text is too large for one. */
+  flex-wrap: wrap;
+  column-gap: 16px;
+  min-height: 72px;
 }
 
 .name {
@@ -50,7 +53,62 @@
   }
 }
 
+/* A 44px high tap target on a line of text. */
+.tap {
+  position: relative;
+}
+
+.tap::before {
+  content: "";
+  position: absolute;
+  inset: 50% -8px auto;
+  height: 44px;
+  transform: translateY(-50%);
+}
+
+.footerLinks {
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footerLinks .navLink {
+  font: var(--type-caption);
+}
+
+@media (max-width: 399px) {
+  .header {
+    column-gap: 8px;
+  }
+
+  .nav,
+  .footerLinks {
+    gap: 14px;
+  }
+}
+
+/* The name on one line, the nav under it with the theme switch at the edge. */
+@media (max-width: 349px) {
+  .header {
+    padding-top: 12px;
+  }
+
+  .nav {
+    flex: 1 0 100%;
+  }
+
+  .nav > :last-child {
+    margin-left: auto;
+  }
+}
+
 .footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px 24px;
   padding-block: 48px;
   font: var(--type-caption);
   color: rgb(var(--text-weak));

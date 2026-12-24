@@ -15,8 +15,8 @@ export default function SpringsAndGestures() {
       </p>
       <p>
         A spring does. It starts from whatever speed the element already has,
-        and that’s most of the case for springs. It’s narrower than “they feel
-        more natural”: springs matter when the user’s input has speed the
+        and that&apos;s most of the case for springs. It&apos;s narrower than &quot;they feel
+        more natural&quot;: springs matter when the user&apos;s input has speed the
         animation should keep, and when the target moves while the animation
         is still running.
       </p>
@@ -45,9 +45,9 @@ export default function SpringsAndGestures() {
         how much it overshoots, and how fast it gets there.
       </p>
       <p>
-        The “from rest” matters. Give a spring enough speed toward its target
+        The &quot;from rest&quot; matters. Give a spring enough speed toward its target
         and even ζ = 1 passes it once: 60px out and moving at 2,500px/s, the
-        carousel’s snap spring below goes about 9px past before it comes back.
+        carousel&apos;s snap spring below goes about 9px past before it comes back.
         Critical damping rules out oscillation, not overshoot.
       </p>
       <p>
@@ -93,7 +93,7 @@ animate(x, -index * step, { ...RELEASE_SPRING, velocity });
         speed in pixels: 1,000px/s adds roughly 100px. The first version used
         two thresholds instead, 50px of drag or 500px/s, and moved exactly one
         card either way, so a hard fling only meant more wobble. Now it takes a
-        fling of around 4,000px/s to carry past a second card. I don’t cap it
+        fling of around 4,000px/s to carry past a second card. I don&apos;t cap it
         at one; if you throw it that hard, you probably meant it.
       </p>
       <p>
@@ -103,7 +103,7 @@ animate(x, -index * step, { ...RELEASE_SPRING, velocity });
         threw. The first version used the same spring for the Next button too,
         so the card wobbled even though nothing had been thrown. Now buttons,
         dots and arrow keys get a critically damped spring and just arrive. I
-        also turned off Framer’s built-in drag momentum, so it doesn’t compete
+        also turned off Framer&apos;s built-in drag momentum, so it doesn&apos;t compete
         with either.
       </p>
       <p>
@@ -120,17 +120,17 @@ animate(x, -index * step, { ...RELEASE_SPRING, velocity });
       </Demo>
       <p>
         The cards scale down to 0.92 and fade to 50% as they move away from
-        the centre, both computed from the track’s position rather than
+        the centre, both computed from the track&apos;s position rather than
         animated separately, so they can never get out of sync with your
-        finger. For keyboard and screen reader users it’s a labelled
+        finger. For keyboard and screen reader users it&apos;s a labelled
         carousel: arrows move between cards and a live region announces
-        “Card 2 of 6”. The cards are this blog’s own posts.
+        &quot;Card 2 of 6&quot;. The cards are this blog&apos;s own posts.
       </p>
 
       <h2>A meter that reacts</h2>
       <p>
         Nothing gets thrown in the next three demos, and they still use
-        springs. That’s the second reason: interruption. When the target
+        springs. That&apos;s the second reason: interruption. When the target
         changes mid-flight, a spring carries its current velocity into the new
         move. A CSS transition also starts from wherever the element is, but
         from a standstill, so something moving fast stalls and sets off again.
@@ -138,7 +138,7 @@ animate(x, -index * step, { ...RELEASE_SPRING, velocity });
         next step before its height has finished changing.
       </p>
       <p>
-        The bar under the field shows how many of the four rules you’ve met,
+        The bar under the field shows how many of the four rules you&apos;ve met,
         driven by a critically damped spring (ζ = 1). It moves quickly and
         stops exactly on the value. I first gave it some bounce, so it jumped a
         little past each step. It felt lively, but a meter that briefly shows
@@ -153,27 +153,27 @@ animate(x, -index * step, { ...RELEASE_SPRING, velocity });
         while a little blur clears, on a 0.3s spring with no bounce. It used to
         pop with ζ ≈ 0.34, peaking around 120%. On a 14px icon that can flip
         with every keystroke, that looked like a rendering glitch, not a
-        reward. An X coming back doesn’t animate at all.
+        reward. An X coming back doesn&apos;t animate at all.
       </p>
-      <Demo caption="Type a password. Screen readers hear the count of rules met as it changes, and the rules as the field’s description.">
+      <Demo caption="Type a password. Screen readers hear the count of rules met as it changes, and the rules as the field's description.">
         <PasswordStrength />
       </Demo>
       <p>
-        The bigger problem wasn’t motion, though. A rules checklist measures
+        The bigger problem wasn&apos;t motion, though. A rules checklist measures
         compliance, not strength. This meter used to label the result from
         Weak to Strong, and <code>Password1!</code> ticks every box, so it
         scored Strong. A four-word passphrase in lowercase scored Fair, and
         only got that far because its spaces counted as special characters.
-        So now it says only what it knows: how many of this demo’s rules
-        you’ve met. A space no longer counts as a symbol.
+        So now it says only what it knows: how many of this demo&apos;s rules
+        you&apos;ve met. A space no longer counts as a symbol.
       </p>
       <p>
         Current guidance, NIST SP 800-63B, drops composition rules like these
         altogether in favour of a minimum length and a check against lists of
         breached passwords. A meter that actually estimates strength needs an
         estimator such as zxcvbn, which models how passwords get guessed. This
-        demo deliberately doesn’t ship one. It’s here for the motion, and it
-        shouldn’t pretend to be more.
+        demo deliberately doesn&apos;t ship one. It&apos;s here for the motion, and it
+        shouldn&apos;t pretend to be more.
       </p>
 
       <h2>A dialog that fits its content</h2>
@@ -192,7 +192,7 @@ animate(x, -index * step, { ...RELEASE_SPRING, velocity });
       <p>
         No bounce, because a dialog is a container. You want it to fit the
         content, not wobble around it. And yes, this animates{" "}
-        <code>height</code>, a layout property. It’s one element for 400ms,
+        <code>height</code>, a layout property. It&apos;s one element for 400ms,
         and the alternatives are much more complicated. That trade is fine.
       </p>
       <p>
@@ -223,26 +223,26 @@ animate(x, -index * step, { ...RELEASE_SPRING, velocity });
           hook used <code>getBoundingClientRect()</code>, which returns the
           size after transforms. The dialog scales in from 0.95, so a
           measurement taken during the entrance comes back 5% short and clips
-          the content. The hook now reads the ResizeObserver’s{" "}
+          the content. The hook now reads the ResizeObserver&apos;s{" "}
           <code>borderBoxSize</code>, which ignores transforms. It also used to
           start at a hardcoded 420px.
         </li>
       </ul>
       <p>
         The rest is the usual dialog work: focus moves into each new step and
-        is trapped inside while it’s open, every label is tied to its input,
+        is trapped inside while it&apos;s open, every label is tied to its input,
         and closing returns focus to the button that opened it. The code field
-        takes “123 456” pasted from a message, spaces and all, and only checks
-        for six digits when you press Verify. One thing I didn’t build: a real
+        takes &quot;123 456&quot; pasted from a message, spaces and all, and only checks
+        for six digits when you press Verify. One thing I didn&apos;t build: a real
         sign-in rarely needs a passkey tab. Mark the email field{" "}
         <code>{`autocomplete="username webauthn"`}</code>, start a conditional
         WebAuthn request, and the browser offers saved passkeys right in the
-        field’s autofill.
+        field&apos;s autofill.
       </p>
 
       <h2>A pill that changes shape</h2>
       <p>
-        Last, a small take on Apple’s Dynamic Island. The pill has the{" "}
+        Last, a small take on Apple&apos;s Dynamic Island. The pill has the{" "}
         <code>layout</code> prop and a spring at ζ ≈ 0.78, so it resizes to
         whatever it contains with about 2% overshoot. Enough to feel like it
         has some weight, not enough to look like a toy. Accept picks the call
@@ -265,7 +265,7 @@ animate(x, -index * step, { ...RELEASE_SPRING, velocity });
         <code>height</code>, since they loop forever.
       </p>
       <p>
-        One trap: the pill’s <code>borderRadius: 50</code> sits in its{" "}
+        One trap: the pill&apos;s <code>borderRadius: 50</code> sits in its{" "}
         <code>style</code> prop, not the CSS, and it has to. A layout animation
         resizes the pill with a scale transform, and Framer only corrects the
         corners for a radius it controls. Move it to the stylesheet and the
@@ -281,10 +281,10 @@ animate(x, -index * step, { ...RELEASE_SPRING, velocity });
         only on rare, larger moments. On small elements it reads as a glitch.
       </p>
       <p>
-        Then speed. With Framer’s <code>duration</code> I start around 0.3s
+        Then speed. With Framer&apos;s <code>duration</code> I start around 0.3s
         for a step or an icon and 0.4s when something changes size; in
         physics terms, stiffness 300–500 at mass 1 lands in the same range. I
-        haven’t found a formula that beats trying it, and it’s worth
+        haven&apos;t found a formula that beats trying it, and it&apos;s worth
         interrupting it halfway rather than only watching it once. But having
         both numbers written down stops every component inventing its own.
       </p>
