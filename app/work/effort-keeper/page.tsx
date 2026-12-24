@@ -9,6 +9,7 @@ import { ClipTiles } from "@/components/work/clip-tiles";
 import { Lights } from "@/components/work/lights";
 import { share } from "@/lib/share";
 import { clips, picked } from "./_data/clips";
+import { decisions } from "./_data/decisions";
 import { goal, trim, type Moment } from "./_data/moments";
 import styles from "./page.module.css";
 
@@ -117,6 +118,20 @@ export default function EffortKeeperPage() {
           />
         </Figure>
       </div>
+
+      <section className={styles.decisions} aria-labelledby="decisions">
+        <h2 id="decisions" className={styles.heading}>
+          Three decisions
+        </h2>
+        <div className={styles.reasons}>
+          {decisions.map(({ title, text }) => (
+            <div key={title}>
+              <h3 className={styles.reason}>{title}</h3>
+              <p className={styles.text}>{text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section className={styles.rest} aria-labelledby="clips">
         <h2 id="clips" className={styles.heading}>

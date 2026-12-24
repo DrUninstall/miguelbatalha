@@ -5,16 +5,19 @@ import { asset } from "@/lib/asset";
 import styles from "./buddies.module.css";
 
 type Name = "tabby" | "puppy" | "bunny";
-type Mood = "calm" | "held" | "happy";
+type Mood = "calm" | "held" | "happy" | "sleepy";
 
 const picture = (name: Name, mood: Mood) => asset(`/work/effort-keeper/buddies/${name}-${mood}.webp`);
 
-/** Buddies standing on a line. Pick one up, throw it, and it hops home. Nothing moves until then. */
-export function Buddies({ names, className }: { names: Name[]; className?: string }) {
+/**
+ * Buddies standing on a line. Pick one up, throw it, and it hops home. Nothing
+ * moves until then. With asleep, they nap until poked and nod off again.
+ */
+export function Buddies({ names, asleep, className }: { names: Name[]; asleep?: boolean; className?: string }) {
   return (
     <div className={`${styles.line} ${className ?? ""}`}>
       {names.map((name) => (
-        <Buddy key={name} name={name} />
+        <Buddy key={name} name={name} rest={asleep ? "sleepy" : "calm"} />
       ))}
     </div>
   );
@@ -22,7 +25,7 @@ export function Buddies({ names, className }: { names: Name[]; className?: strin
 
 const GRAVITY = 2600;
 
-function Buddy({ name }: { name: Name }) {
+function Buddy({ name, rest }: { name: Name; rest: "calm" | "sleepy" }) {
   const button = useRef<HTMLButtonElement>(null);
   const image = useRef<HTMLImageElement>(null);
   const body = useRef({ x: 0, y: 0, r: 0, sx: 1, sy: 1 });
@@ -37,7 +40,7 @@ function Buddy({ name }: { name: Name }) {
   function load() {
     if (loaded.current) return;
     loaded.current = true;
-    for (const mood of ["held", "happy"] as const) new Image().src = picture(name, mood);
+    for (const mood of ["calm", "held", "happy"] as const) new Image().src = picture(name, mood);
   }
 
   function mood(next: Mood) {
@@ -114,13 +117,17 @@ function Buddy({ name }: { name: Name }) {
     b.r = 0;
     draw();
     await run((_, t) => t > 0.7);
-    mood("calm");
+    if (rest === "sleepy") {
+      mood("calm");
+      await run((_, t) => t > 2.4);
+    }
+    mood(rest);
   }
 
   async function poke() {
     if (reduced()) {
       mood("happy");
-      window.setTimeout(() => mood("calm"), 900);
+      window.setTimeout(() => mood(rest), 900);
       return;
     }
     mood("happy");
@@ -160,7 +167,7 @@ function Buddy({ name }: { name: Name }) {
       ref={button}
       type="button"
       className={styles.buddy}
-      aria-label={`Poke the ${name === "tabby" ? "kitten" : name}`}
+      aria-label={`${rest === "sleepy" ? "Wake" : "Poke"} the ${name === "tabby" ? "kitten" : name}`}
       onPointerEnter={load}
       onFocus={load}
       onClick={(event) => {
@@ -216,7 +223,7 @@ function Buddy({ name }: { name: Name }) {
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img ref={image} src={picture(name, "calm")} alt="" width={400} height={400} draggable={false} />
+      <img ref={image} src={picture(name, rest)} alt="" width={400} height={400} draggable={false} />
     </button>
   );
 }

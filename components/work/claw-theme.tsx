@@ -7,7 +7,7 @@ import type { Point } from "@/components/theme-toggle";
 import styles from "./claw-theme.module.css";
 
 /**
- * On this page the theme switch does what it does in the app: a buddy claws the
+ * On the home and Effort Keeper pages the theme switch does what it does in the app: a buddy claws the
  * light page open to the dark one, and going back the sun comes up out of the
  * switch. The new theme is a view transition snapshot cut to --claw; the torn
  * edge and the buddy are a layer above it.

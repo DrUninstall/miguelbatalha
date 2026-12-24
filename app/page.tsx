@@ -2,7 +2,9 @@ import Link from "next/link";
 import { blogPosts } from "./blog/_data/posts";
 import { education, experience, links } from "./_data/resume";
 import site from "@/components/site/site.module.css";
+import { FullStop } from "@/components/site/full-stop";
 import list from "@/components/site/list.module.css";
+import { ClawTheme } from "@/components/work/claw-theme";
 import { PlayFrame } from "@/components/work/play-frame";
 import { ClipTiles } from "@/components/work/clip-tiles";
 import { onHome } from "./work/effort-keeper/_data/clips";
@@ -14,13 +16,15 @@ const FEATURED_POSTS = 6;
 export default function Home() {
   return (
     <main className={`${site.page} ${site.wide}`}>
+      <ClawTheme />
+
       <section className={styles.intro}>
         <h1 className={styles.say}>
           I lead product and strategy at{" "}
           <a href="https://www.kovaak.com" target="_blank" rel="noreferrer">
             KovaaK Games
           </a>
-          .
+          <FullStop />
         </h1>
         <p className={`${styles.say} ${styles.soft}`}>
           On the side I&apos;m building{" "}
