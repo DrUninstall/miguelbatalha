@@ -179,7 +179,7 @@
 
 @media (max-width: 379px) {
   .shelf {
-    --buddy: 44px;
-    gap: 12px;
+    --buddy: 40px;
+    gap: 8px;
   }
 }

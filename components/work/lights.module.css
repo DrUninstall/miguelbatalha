@@ -40,3 +40,9 @@
     font-weight: 500;
   }
 }
+
+@media (max-width: 379px) {
+  .lights {
+    padding-inline: 8px;
+  }
+}
