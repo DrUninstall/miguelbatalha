@@ -9,7 +9,7 @@ export interface BlogPost {
 export const blogPosts: BlogPost[] = [
   {
     slug: "motion-foundations",
-    title: "Transform, Opacity, and the Exceptions",
+    title: "Transform, opacity, and the exceptions",
     description:
       "Why the one rule of web animation works, a 3D coin and orbit that stay on the cheap path, and the one place I break it on purpose.",
     date: "2026-09-25",
@@ -17,7 +17,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "springs-and-gestures",
-    title: "Springs, Velocity, and Letting Go",
+    title: "Springs, velocity, and letting go",
     description:
       "What a spring gives you that a duration can't: a carousel that keeps your fling, a meter that reacts, and a dialog that resizes to fit.",
     date: "2026-09-25",
@@ -25,7 +25,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "layout-animations",
-    title: "Animating Between Layouts",
+    title: "Animating between layouts",
     description:
       "How layout and layoutId animations work, what they cost, and the details that make a tab bar, a reorder and a card-to-dialog feel continuous.",
     date: "2026-09-25",
@@ -33,7 +33,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "designing-for-the-pointer",
-    title: "Designing for the Pointer",
+    title: "Designing for the pointer",
     description:
       "Cursor-driven effects from someone who works on an aim trainer, and what each one does when there's no cursor at all.",
     date: "2026-09-25",
@@ -41,7 +41,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "css-gradients",
-    title: "CSS Gradients, Revisited",
+    title: "CSS gradients, revisited",
     description:
       "Colour-space interpolation, animated borders with @property, and layered backgrounds, with demos that show the difference.",
     date: "2026-09-25",
@@ -49,7 +49,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "the-boring-components",
-    title: "The Boring Components",
+    title: "The boring components",
     description:
       "Buttons, inputs, switches, tabs, toasts and icons: the parts that ship in every feature, and the details that make them hold up.",
     date: "2026-09-25",

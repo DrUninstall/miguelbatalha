@@ -5,11 +5,15 @@
   padding-inline: 16px;
   border: 1px solid transparent;
   border-radius: 10px;
+  white-space: nowrap;
   font: var(--type-row);
   font-weight: 500;
-  color: rgb(var(--background-base));
-  background: rgb(var(--text-strong));
-  transition: transform 100ms ease;
+  color: rgb(var(--text-strong));
+  background: rgb(var(--background-base));
+  box-shadow: var(--ring-weak);
+  transition:
+    box-shadow 150ms ease,
+    transform 100ms ease;
 }
 
 .lights::before {
@@ -22,11 +26,23 @@
   transform: scale(0.97);
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .lights:hover {
+    box-shadow: var(--ring-weak-hover);
+  }
+}
+
 @media (max-width: 719px) {
   .lights {
     min-width: 0;
     padding-inline: 12px;
     font: var(--type-small);
     font-weight: 500;
+  }
+}
+
+@media (max-width: 379px) {
+  .lights {
+    padding-inline: 8px;
   }
 }

@@ -80,22 +80,6 @@ export default function EffortKeeperPage() {
         </div>
       </div>
 
-      <div className={styles.wide}>
-        <Figure
-          id="island"
-          title="The island"
-          text="A place for every Effort. Push it and it rocks in the water, or press a place to go closer."
-          ratio="1080 / 600"
-        >
-          <PlayFrame
-            src="/work/effort-keeper/play/island/index.html"
-            title="The island"
-            poster="/work/effort-keeper/play/island"
-            first
-          />
-        </Figure>
-      </div>
-
       <div className={styles.trio}>
         <Figure
           id="hold-to-buy"
@@ -108,6 +92,7 @@ export default function EffortKeeperPage() {
             title="Hold to buy"
             poster="/work/effort-keeper/play/shop"
             again
+            first
           />
         </Figure>
         {[goal, trim].map((moment) => (
@@ -117,9 +102,25 @@ export default function EffortKeeperPage() {
         ))}
       </div>
 
+      <div className={styles.wide}>
+        <Figure
+          id="island"
+          title="The island"
+          text="A place for every Effort. Push it and it rocks in the water, or press a place to go closer."
+          ratio="1080 / 600"
+        >
+          <PlayFrame
+            src="/work/effort-keeper/play/island/index.html"
+            title="The island"
+            poster="/work/effort-keeper/play/island"
+            phone
+          />
+        </Figure>
+      </div>
+
       <section className={styles.rest} aria-labelledby="clips">
         <h2 id="clips" className={styles.heading}>
-          More of it
+          More clips
         </h2>
         <p className={styles.lede}>Filmed in the real app, with made-up data.</p>
         <ClipTiles ids={picked} />

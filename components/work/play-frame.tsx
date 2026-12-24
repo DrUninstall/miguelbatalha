@@ -15,13 +15,16 @@ export function PlayFrame({
   poster,
   again,
   first,
+  phone,
 }: {
   src: string;
   title: string;
   poster: string;
   again?: boolean;
-  /** On the first screen: its picture is fetched with the page, and phones get their own (<poster>-phone-<theme>.webp). */
+  /** On the first screen: its picture is fetched with the page. */
   first?: boolean;
+  /** The frame has another shape on phones, which get their own picture (<poster>-phone-<theme>.webp). */
+  phone?: boolean;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
@@ -69,7 +72,7 @@ export function PlayFrame({
         {
           "--poster-light": `url("${asset(`${poster}-light.webp`)}")`,
           "--poster-dark": `url("${asset(`${poster}-dark.webp`)}")`,
-          ...(first && {
+          ...(phone && {
             "--phone-light": `url("${asset(`${poster}-phone-light.webp`)}")`,
             "--phone-dark": `url("${asset(`${poster}-phone-dark.webp`)}")`,
           }),
@@ -78,17 +81,20 @@ export function PlayFrame({
     >
       {first &&
         (["light", "dark"] as const).flatMap((scheme) =>
-          [
-            { file: `${poster}-${scheme}.webp`, width: "(min-width: 720px)" },
-            { file: `${poster}-phone-${scheme}.webp`, width: "(max-width: 719px)" },
-          ].map(({ file, width }) => (
+          (phone
+            ? [
+                { file: `${poster}-${scheme}.webp`, width: " and (min-width: 720px)" },
+                { file: `${poster}-phone-${scheme}.webp`, width: " and (max-width: 719px)" },
+              ]
+            : [{ file: `${poster}-${scheme}.webp`, width: "" }]
+          ).map(({ file, width }) => (
             <link
               key={file}
               rel="preload"
               as="image"
               fetchPriority="high"
               href={asset(file)}
-              media={`(prefers-color-scheme: ${scheme}) and ${width}`}
+              media={`(prefers-color-scheme: ${scheme})${width}`}
             />
           ))
         )}

@@ -40,14 +40,14 @@ The header, the footer, the home page and case studies use `--frame` (1080px), s
 
 A link that stands alone takes `site.tap` for a 44px high tap target. The last post leads back to the first.
 
-The home page is the intro, the work, the writing and the record. The work is the working island in a wide frame (`components/work/play-frame.tsx`), a short text, and four clips as whole phone screens (`components/work/clip-tiles.tsx`, `row`), which scroll sideways below 720px. The writing is two columns of links, each a title over its description, one column below 720px. The post demos live in the posts. Each role in the record opens in place.
+The home page is the intro, the work, the writing and the record. The work is the working island in a wide frame (`components/work/play-frame.tsx`), a short text, and four clips as whole phone screens (`components/work/clip-tiles.tsx`, `row`), which scroll sideways below 720px. The writing is two columns of links, each a title over its description, one column below 720px. The post demos live in the posts. Each role in the record has one line under it.
 
 ## Case studies
 
-`app/work/effort-keeper` is two working pieces, two clips, twelve tiles (`clip-tiles.tsx`, chosen by `picked`), then the index inside a disclosure. Data is in its `_data` folder.
+`app/work/effort-keeper` opens with a working piece and two clips in a row, then the island in a wide frame (the home page already opens with it), then twelve tiles (`clip-tiles.tsx`, chosen by `picked`), then the index inside a disclosure. Data is in its `_data` folder.
 
 - **Clips take turns.** `components/work/clip.tsx` plays muted, one at a time (`turns.ts`): when a clip ends, the next one on screen starts. Pointing at one gives it the turn. Sound is opt-in, there is always a pause button named after its clip, and nothing plays by itself under reduced motion. Files load when the clip is within 300px of the screen.
-- **Working pieces** (`play-frame.tsx`) are small static pages in `public/work/effort-keeper/play`, in a sandboxed frame, loaded within 400px of the screen. `first` marks one on the first screen: its picture is preloaded, and phones get their own `<poster>-phone-<theme>.webp`, because the frame has another shape there. They let vertical swipes scroll the page.
+- **Working pieces** (`play-frame.tsx`) are small static pages in `public/work/effort-keeper/play`, in a sandboxed frame, loaded within 400px of the screen. `first` marks one on the first screen: its picture is preloaded. `phone` is for a frame with another shape on phones, which get their own `<poster>-phone-<theme>.webp`. They let vertical swipes scroll the page.
 - **The index** (`clip-index.tsx`) is every clip as text with one player, beside the list from 860px, in a dialog below that. `#clip-<id>` opens a clip.
 - **The buddies** (`buddies.tsx`) and the page's own theme switch (`claw-theme.tsx`, also run by the button in `lights.tsx`) only move when touched. The theme switch falls back to the circle when the browser has no view transitions or its pictures haven't loaded, and to nothing under reduced motion.
 - To add a clip: put `<id>-light.mp4`, `<id>-dark.mp4` (528px wide) and their first frames as `.webp` in `public/work/effort-keeper/clips`, and a row in `_data/clips.ts`.
@@ -91,4 +91,4 @@ Every page has its own share image in `app/og/[image]/route.tsx`, drawn by `app/
 
 ## Words
 
-British spelling (colour, favourite) and straight quotes and apostrophes.
+British spelling (colour, favourite), sentence case for titles and headings, and straight quotes and apostrophes.

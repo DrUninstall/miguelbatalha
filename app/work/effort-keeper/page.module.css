@@ -9,6 +9,10 @@
   text-wrap: pretty;
 }
 
+.say + .say {
+  margin-top: 0.7em;
+}
+
 .soft {
   color: rgb(var(--text-weak));
 }
@@ -73,10 +77,13 @@
   margin-top: 32px;
 }
 
+.trio + .wide {
+  margin-top: 72px;
+}
+
 /* Each column is as wide as its screen is tall, so the three end level. */
 .trio {
   grid-template-columns: minmax(0, 1109.6fr) minmax(0, 880fr) minmax(0, 880fr);
-  margin-top: 72px;
 }
 
 .figure {
@@ -152,8 +159,11 @@
     grid-column: 1 / -1;
   }
 
-  .trio,
-  .wide {
+  .trio {
+    margin-top: 28px;
+  }
+
+  .trio + .wide {
     margin-top: 44px;
   }
 
@@ -164,5 +174,12 @@
 
   .rest {
     margin-top: 80px;
+  }
+}
+
+@media (max-width: 379px) {
+  .shelf {
+    --buddy: 40px;
+    gap: 8px;
   }
 }

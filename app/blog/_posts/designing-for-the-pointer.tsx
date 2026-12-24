@@ -189,7 +189,7 @@ edgeAlong(rect, e.clientX, e.clientY, -e.movementX, -e.movementY);
       </p>
       <Demo caption="Enter from different sides with a mouse. On touch, tap to toggle; with a keyboard, focus the card.">
         <CardHover
-          title="CSS Gradients, Revisited"
+          title="CSS gradients, revisited"
           subtitle="Colour-space interpolation, animated borders with @property, and layered backgrounds."
         />
       </Demo>
