@@ -53,6 +53,7 @@ export default function Home() {
             title="The island from Effort Keeper. Push it, or press a place to go closer."
             poster="/work/effort-keeper/play/island"
             first
+            phone
           />
         </div>
         <div className={styles.about}>
@@ -66,7 +67,7 @@ export default function Home() {
             </p>
           </div>
           <Link href="/work/effort-keeper/" className={`${list.more} ${site.tap}`}>
-            See more of it <span aria-hidden="true">→</span>
+            See the project <span aria-hidden="true">→</span>
           </Link>
         </div>
         <ClipTiles ids={onHome} row />
@@ -99,23 +100,14 @@ export default function Home() {
           <ul className={`${list.list} ${styles.rows}`}>
             {experience.map((job) => (
               <li key={`${job.role}-${job.years}`}>
-                <details className={styles.job}>
-                  <summary className={`${list.row} ${list.interactive}`}>
-                    <span className={list.primary}>
-                      {job.role}
-                      <span className={list.secondary}>{job.company}</span>
-                    </span>
-                    <span className={list.meta}>
-                      {job.years}
-                      <Chevron />
-                    </span>
-                  </summary>
-                  <ul className={styles.highlights}>
-                    {job.highlights.map((highlight) => (
-                      <li key={highlight}>{highlight}</li>
-                    ))}
-                  </ul>
-                </details>
+                <div className={`${list.row} ${styles.job}`}>
+                  <span className={list.primary}>
+                    {job.role}
+                    <span className={list.secondary}>{job.company}</span>
+                  </span>
+                  <span className={list.meta}>{job.years}</span>
+                </div>
+                <p className={styles.line}>{job.line}</p>
               </li>
             ))}
           </ul>
@@ -136,20 +128,5 @@ export default function Home() {
         </div>
       </section>
     </main>
-  );
-}
-
-function Chevron() {
-  return (
-    <svg className={styles.chevron} width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
-      <path
-        d="M2 3.5 5 6.5 8 3.5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
   );
 }
